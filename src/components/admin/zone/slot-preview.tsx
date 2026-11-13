@@ -172,7 +172,10 @@ export function SlotPreview({
       ) : (
         <div className="flex flex-col gap-2">
           <p className="text-sm">
-            {t("previewCount", { count: formatNumber(marked.length, locale) })}
+            {t("previewCount", {
+              count: formatNumber(marked.length, locale),
+              n: marked.length,
+            })}
           </p>
           <ul className="flex flex-wrap gap-2">
             {marked.map((slot) => (

@@ -115,6 +115,8 @@ export default async function AdminRevealsPage({
                   <Badge>
                     {tLookup("revealsCount", {
                       count: formatNumber(row.count, locale),
+                      // Chooses the plural form; never printed.
+                      n: row.count,
                     })}
                   </Badge>
                   <Link

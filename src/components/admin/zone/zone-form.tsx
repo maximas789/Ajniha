@@ -556,7 +556,10 @@ export function ZoneForm({
 
       {flagged !== null ? (
         <p className="text-sm">
-          {t("flaggedNotice", { count: formatNumber(flagged, locale) })}
+          {t("flaggedNotice", {
+            count: formatNumber(flagged, locale),
+            n: flagged,
+          })}
         </p>
       ) : null}
 

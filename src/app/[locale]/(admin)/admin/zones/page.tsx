@@ -121,6 +121,7 @@ export default async function AdminZonesPage() {
                       <span>
                         {tZones("vertices", {
                           count: formatNumber(row.vertexCount, locale),
+                          n: row.vertexCount,
                         })}
                       </span>
                       <span className="text-muted-foreground">

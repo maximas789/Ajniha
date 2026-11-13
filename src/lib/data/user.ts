@@ -104,6 +104,16 @@ export async function setUserRole(
     });
     if (!before) return null;
 
+    /**
+     * **A change that changes nothing is not an event.** Saving the role form
+     * with the value already selected used to append a `user.role_changed` row
+     * whose `before` and `after` were identical — and the audit browser renders
+     * every row, so to a regulator it read as a decision somebody made. The
+     * guard belongs here and not at render: a log filtered when it is read has
+     * stopped being the log.
+     */
+    if (before.role === role) return before;
+
     const [after] = await tx
       .update(user)
       .set({ role, updatedAt: new Date() })

@@ -236,7 +236,12 @@ function ZoneFacts({
 
       <div className="flex justify-between gap-3 sm:block">
         <dt className="text-muted-foreground">{t("capacity")}</dt>
-        <dd>{t("capacityValue", { count: formatNumber(zone.capacity, locale) })}</dd>
+        <dd>
+          {t("capacityValue", {
+            count: formatNumber(zone.capacity, locale),
+            n: zone.capacity,
+          })}
+        </dd>
       </div>
 
       <div className="flex justify-between gap-3 sm:block">

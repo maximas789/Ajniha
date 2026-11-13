@@ -146,6 +146,7 @@ export async function UtilisationHeatmap({
                   weekday: formatWeekday(weekday, locale),
                   hour: formatMinuteOfDay(hour * 60, locale),
                   count: countLabel(value, locale),
+                  n: value,
                 }),
                 step: sequentialStep(value, peak),
               };

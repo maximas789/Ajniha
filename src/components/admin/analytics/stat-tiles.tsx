@@ -74,6 +74,7 @@ export async function StatTiles({
             ? t("tileTurnaroundNone", { days: formatDays(TURNAROUND_WINDOW_DAYS, locale) })
             : t("tileTurnaroundHint", {
                 count: countLabel(tiles.turnaroundSampleSize, locale),
+                n: tiles.turnaroundSampleSize,
                 days: formatDays(TURNAROUND_WINDOW_DAYS, locale),
               })
         }
