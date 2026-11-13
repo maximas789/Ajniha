@@ -21,7 +21,7 @@ import {
   type AuditFilters,
 } from "@/lib/admin/audit-filters";
 import { db } from "@/lib/db";
-import { auditEvent, user, zoneClosure } from "@/lib/db/schema";
+import { auditEvent, pilotProfile, user, zoneClosure } from "@/lib/db/schema";
 import { isAdmin, isReviewer, type Session } from "@/lib/session";
 
 /**
@@ -390,6 +390,27 @@ export async function listAuditEvents(
  * not the same set — and an action nothing has ever written is a filter option
  * guaranteed to return nothing.
  */
+/**
+ * Which of these accounts have a pilot profile — the only ones
+ * `/admin/pilots/[id]` can show.
+ *
+ * The audit browser links a `user` event to that page, and the page answers
+ * 404 for an account with no profile: every staff account, and any pilot who
+ * signed up and stopped. On an append-only log a dead link reads as a fault in
+ * the log. Found by clicking one on the live site.
+ */
+export async function listUserIdsWithProfile(
+  session: Session,
+  userIds: readonly string[],
+): Promise<string[]> {
+  if (!isAdmin(session) || userIds.length === 0) return [];
+  const rows = await db
+    .select({ userId: pilotProfile.userId })
+    .from(pilotProfile)
+    .where(inArray(pilotProfile.userId, [...new Set(userIds)]));
+  return rows.map((row) => row.userId);
+}
+
 export async function listAuditActionCodes(
   session: Session,
 ): Promise<string[]> {

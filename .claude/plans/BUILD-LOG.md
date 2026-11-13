@@ -377,6 +377,33 @@ Newest at the top.
 
 ---
 
+### Session 51b — Browser pass over the live site, signed in as admin
+
+**Date:** 2026-11-13
+**Status:** 🟨 admin half done; **the pilot half was not run** — it needs the pilot account's session
+
+Run after the owner signed in on `drone-v2.vercel.app` (admin) and agreed to test records on production.
+
+**Verified (Chrome, production, `c515b49`):**
+- **48 signed-in page loads** (24 paths × 2 locales: dashboard, drones, bookings, notifications, all six settings pages, all ten admin pages) plus 9 detail pages (three `/admin/drones/[id]`, a pilot, a zone and its closures): right language, a heading, no raw message key, no overflow, no console error after load.
+- **Analytics:** tiles, all seven chart sections, the period switch (`All` draws four charts; the rest say plainly that the period is empty). **Both CSV exports** answer 200 `text/csv` with a BOM — read from `arrayBuffer()`.
+- **Role form, the Session 50 guard, live:** re-saving the second account's unchanged role left `user.role_changed` at **0 rows**.
+- **Lookup:** a search by code returns the aircraft with no owner detail; *Reveal identity* stays disabled until a ten-character reason is typed, then shows the owner block; `/admin/reveals` lists it with the reason and reads **"One reveal"** — Session 50's plural, live. `/ar/admin/zones` reads `5 نقاط · 34 نقطة · 7 نقاط`.
+- **Zone editor:** the boundary draws over the basemap with the disclaimer, area and point count. It screenshotted blank until scrolled — the repaint trap in `CLAUDE.md`, not a fault.
+- System page: database, migrations, `APP_URL`, `BETTER_AUTH_URL` healthy; Resend *degraded* for the reason it states (sandbox sender).
+
+**Found and fixed (not deployed at the time of writing):**
+- **A dead link on the audit log.** `entityHref` linked every `user` event to `/admin/pilots/[id]`, which 404s for an account with no pilot profile — every staff account. The admin's own row was one. The table's own comment says a 404 there *"reads as a fault in the log"*. `listUserIdsWithProfile` now tells the table which accounts have a page, and the rest render as a plain code. `lint`, `typecheck`, `build` green; 1114 tests green on the second run.
+
+**Not verified:**
+- **The audit-link fix was not seen in a browser** — the local serve has no admin session.
+- **The whole pilot journey**: the admin account on production has no pilot profile, so `/drones/new`, `/bookings/new` and `/settings/profile` all redirect to `/profile/complete`. Registering a drone, the ID card, booking, and an approval from the queue need the pilot account signed in. Both queues were empty, so no decision screen was exercised.
+- Not touched on purpose: revoke/reinstate, zone save/suspend/archive, closures, account deletion, sign-out, the language setting (its current value is not readable from the page, so it could not be put back with certainty).
+- The first full `pnpm test` run failed one test on its 20 s timeout while the machine was busy; it passed alone and the suite passed on re-run. Machine load, per `CLAUDE.md` — recorded because it happened.
+- The reveal and the lookup search on production wrote real audit rows (reason: *"Site functionality test requested by the owner"*), and the audit CSV fetch wrote a `user.audit_exported` row.
+
+---
+
 ### Session 51 — Browser pass over the live site (signed out), and the validation bubble it found
 
 **Date:** 2026-11-13

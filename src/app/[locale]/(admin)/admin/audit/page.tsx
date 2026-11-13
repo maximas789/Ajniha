@@ -19,6 +19,7 @@ import {
   listAuditActionCodes,
   listAuditActors,
   listAuditEvents,
+  listUserIdsWithProfile,
 } from "@/lib/data/audit";
 import { countPendingReviews } from "@/lib/data/review";
 import { auditEvent } from "@/lib/db/schema";
@@ -73,6 +74,13 @@ export default async function AdminAuditPage({
     listAuditActionCodes(session),
     countPendingReviews(session),
   ]);
+
+  const profiledUserIds = await listUserIdsWithProfile(
+    session,
+    page.rows
+      .filter((row) => row.entityType === "user")
+      .map((row) => row.entityId),
+  );
 
   /**
    * The years the date filter offers: this Riyadh year and the four before it.
@@ -161,7 +169,11 @@ export default async function AdminAuditPage({
         </p>
       ) : (
         <>
-          <AuditTable rows={page.rows} locale={locale} />
+          <AuditTable
+            rows={page.rows}
+            locale={locale}
+            profiledUserIds={profiledUserIds}
+          />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-muted-foreground text-xs">{t("pageNote")}</p>

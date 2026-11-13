@@ -39,9 +39,12 @@ import { isRole } from "@/lib/session";
 export function AuditTable({
   rows,
   locale,
+  profiledUserIds,
 }: {
   rows: readonly AuditBrowserRow[];
   locale: Locale;
+  /** Accounts that have a pilot page to open. See `entityHref`. */
+  profiledUserIds: readonly string[];
 }) {
   const t = useTranslations("audit");
   const tReview = useTranslations("review");
@@ -152,6 +155,7 @@ export function AuditTable({
                     entityType={row.entityType}
                     entityId={row.entityId}
                     open={t("openEntity")}
+                    profiledUserIds={profiledUserIds}
                   />
                 </div>
               </td>
@@ -215,12 +219,14 @@ function EntityId({
   entityType,
   entityId,
   open,
+  profiledUserIds,
 }: {
   entityType: string;
   entityId: string;
   open: string;
+  profiledUserIds: readonly string[];
 }) {
-  const href = entityHref(entityType, entityId);
+  const href = entityHref(entityType, entityId, profiledUserIds);
   const code = (
     <span dir="ltr" className="font-mono text-xs break-all">
       {entityId}
@@ -249,7 +255,11 @@ function EntityId({
   );
 }
 
-function entityHref(entityType: string, entityId: string): string | null {
+function entityHref(
+  entityType: string,
+  entityId: string,
+  profiledUserIds: readonly string[],
+): string | null {
   switch (entityType) {
     case "drone":
       return `/admin/drones/${entityId}`;
@@ -259,9 +269,12 @@ function entityHref(entityType: string, entityId: string): string | null {
       return `/admin/zones/${entityId}`;
     /** `/admin/pilots/[id]` takes a **user** id, which is exactly what a
         `user` event carries — and exactly what a `pilot_profile` event does
-        not. */
+        not. **Only for an account that has a profile**: the page 404s for
+        one that has none, which is every staff account. */
     case "user":
-      return `/admin/pilots/${entityId}`;
+      return profiledUserIds.includes(entityId)
+        ? `/admin/pilots/${entityId}`
+        : null;
     default:
       return null;
   }
