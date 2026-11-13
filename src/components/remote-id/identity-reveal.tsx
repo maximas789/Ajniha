@@ -38,13 +38,20 @@ export function IdentityReveal({
   const [error, setError] = useState<string | null>(null);
 
   async function submit(form: FormData) {
+    const typed = String(form.get("reason") ?? "");
+
+    // `noValidate` on the form — the browser's bubble is in the browser's
+    // language. The action refuses a short reason too; this only saves the
+    // round trip and says it in the page's language.
+    if (typed.trim().length < 10) {
+      setError(tErrors("revealReasonRequired"));
+      return;
+    }
+
     setBusy(true);
     setError(null);
 
-    const result = await revealIdentityAction(
-      code,
-      String(form.get("reason") ?? ""),
-    );
+    const result = await revealIdentityAction(code, typed);
     setBusy(false);
 
     if (result.ok) {
@@ -89,6 +96,7 @@ export function IdentityReveal({
   return (
     <form
       action={submit}
+      noValidate
       className="border-border flex flex-col gap-3 rounded-lg border p-4"
     >
       <div>

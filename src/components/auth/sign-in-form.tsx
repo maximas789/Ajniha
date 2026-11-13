@@ -24,13 +24,21 @@ export function SignInForm({ next }: { next: string | null }) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+
+    // The form is `noValidate`: the browser's own "fill in this field" bubble
+    // speaks the *browser's* language, not the page's (thread 46), so an
+    // English page under an Arabic Chrome refused in Arabic. We say it.
+    if (!email || !password) {
+      setErrorKey("errorFieldsRequired");
+      return;
+    }
+
     setPending(true);
     setErrorKey(null);
 
-    const { error } = await authClient.signIn.email({
-      email: String(form.get("email") ?? ""),
-      password: String(form.get("password") ?? ""),
-    });
+    const { error } = await authClient.signIn.email({ email, password });
 
     if (error) {
       setErrorKey(authErrorKey(error.code, error.status));
@@ -45,7 +53,7 @@ export function SignInForm({ next }: { next: string | null }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">{t("email")}</Label>
         <Input

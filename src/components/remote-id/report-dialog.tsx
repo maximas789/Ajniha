@@ -49,12 +49,21 @@ export function ReportDialog({
   const [error, setError] = useState<string | null>(null);
 
   async function submit(form: FormData) {
+    const description = String(form.get("description") ?? "");
+
+    // `noValidate` on the form — the browser's bubble is in the browser's
+    // language. The action refuses a short description too.
+    if (description.trim().length < 10) {
+      setError(tErrors("reportDescriptionRequired"));
+      return;
+    }
+
     setBusy(true);
     setError(null);
 
     const result = await reportDroneAction({
       code,
-      description: String(form.get("description") ?? ""),
+      description,
       locationNote: String(form.get("locationNote") ?? ""),
     });
 
@@ -100,6 +109,7 @@ export function ReportDialog({
   return (
     <form
       action={submit}
+      noValidate
       className="border-border flex flex-col gap-3 rounded-lg border p-4"
     >
       <div>

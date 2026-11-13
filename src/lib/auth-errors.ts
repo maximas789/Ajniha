@@ -17,6 +17,7 @@ const MESSAGE_KEY_BY_CODE: Record<string, string> = {
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "errorEmailTaken",
 
   PASSWORD_TOO_SHORT: "errorPasswordTooShort",
+  INVALID_EMAIL: "errorInvalidEmail",
 
   INVALID_TOKEN: "resetTokenMissing",
   TOKEN_EXPIRED: "resetTokenMissing",

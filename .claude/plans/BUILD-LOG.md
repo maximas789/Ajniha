@@ -377,6 +377,29 @@ Newest at the top.
 
 ---
 
+### Session 51 — Browser pass over the live site (signed out), and the validation bubble it found
+
+**Date:** 2026-11-13
+**Status:** 🟨 public half done; **the signed-in half was not run** — the browser was signed out and the assistant may not enter a password
+
+**Verified (Chrome, against `https://drone-v2.vercel.app`, after Session 50 was deployed as `da40753`):**
+- **44 pages, 22 paths × 2 locales**, each loaded in a same-origin frame: status, `lang`/`dir` matching the locale, an `h1` or a form, no raw message key in the text, no broken eager image, no horizontal overflow, no console error after load. Clean. Nine of them repeated at **375 px**: no overflow.
+- **34 distinct internal links** collected from those pages: none broken.
+- **The map on `/ar/zones`:** draws, Arabic labels joined. Three taps — a permitted zone (*يحتاج مراجعة*, `4 طائرات في الفترة الواحدة`, the plural from Session 50, live), inside the restricted city (*مرفوض*, restricted), outside everything (*مرفوض*, outside). No console errors.
+- Language switch both ways keeps the path; `/rid/<code>` shows a valid registration with no owner identity and an unknown code as *غير مسجّلة*; `/ar/dashboard` and `/en/admin/audit` redirect to sign-in with `next=`; the new 404 page renders on the live site; `/api/admin/*` 404 signed out; `/api/rid/*`, `robots.txt`, `llms.txt`, `sitemap.xml` answer.
+
+**Found and fixed (not deployed at the time of writing):**
+- **Thread 46 was live on seven forms.** `/en/sign-in` submitted empty showed Chrome's own *"يُرجى ملء هذا الحقل"* — the browser's language on an English page — because the inputs carried native `required`, which the log has called banned since F17. Sign-in, sign-up, forgot and reset password, change password, identity reveal and the public report form are now `noValidate` and refuse in the page's language. Two keys added: `auth.errorFieldsRequired`, `auth.errorInvalidEmail` (mapped from Better Auth's `INVALID_EMAIL`, which used to fall through to the generic sentence). 2139 keys.
+- Checked on a local production serve: `/en/sign-in` → *"Fill in every field."*, `/ar/sign-up` → *"أكمل جميع الحقول."*, `/en/forgot-password` likewise, and the report form on `/en/rid/AJN-Y74H-2740` → *"Write a description of at least ten characters."* with the form still open. `lint`, `typecheck`, 1114 tests and `build` green.
+
+**Not verified:**
+- **Everything behind a sign-in**: dashboard, drone registration, the ID card, booking, notifications, settings, and every admin screen. No write action was performed on production at all — submitted drones and audit rows cannot be deleted there.
+- The change-password and identity-reveal forms were edited but not opened (both are signed-in).
+- `errorInvalidEmail` was not triggered in a browser.
+- Tapping the centre of the airport no-fly circle answered *restricted city*, not *no-fly*. The seeded KKIA zone is a ring with a hole (thread 10), so this is probably the hole — **not confirmed**.
+
+---
+
 ### Session 50 — Hardening · the two screens Next was writing for us, response headers, a silent audit row, and seven plurals
 
 **Date:** 2026-11-13

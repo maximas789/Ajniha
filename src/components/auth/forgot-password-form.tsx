@@ -18,11 +18,19 @@ export function ForgotPasswordForm() {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") ?? "").trim();
+
+    // `noValidate` — the browser's bubble is in the browser's language.
+    if (!email) {
+      setErrorKey("errorFieldsRequired");
+      return;
+    }
+
     setPending(true);
     setErrorKey(null);
 
     const { error } = await authClient.requestPasswordReset({
-      email: String(form.get("email") ?? ""),
+      email,
       // Better Auth appends `?token=` on success, `?error=INVALID_TOKEN`
       // otherwise. The locale is baked in because the link is followed later,
       // possibly from an email client, with no request context to infer from.
@@ -46,7 +54,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">{t("email")}</Label>
         <Input

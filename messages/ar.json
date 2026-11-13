@@ -248,6 +248,8 @@
     "errorEmailTaken": "هذا البريد الإلكتروني مسجّل بالفعل.",
     "errorPasswordTooShort": "كلمة المرور قصيرة جداً.",
     "errorGeneric": "تعذّر إتمام الطلب. حاول مرة أخرى.",
+    "errorFieldsRequired": "أكمل جميع الحقول.",
+    "errorInvalidEmail": "اكتب بريداً إلكترونياً صحيحاً.",
     "errorPasswordMismatch": "كلمتا المرور غير متطابقتين.",
     "verifyEmailCheckInbox": "أرسلنا رابط تأكيد إلى بريدك الإلكتروني.",
     "errorTooManyAttempts": "محاولات كثيرة خلال وقت قصير. انتظر قليلاً ثم أعد المحاولة."

@@ -24,7 +24,15 @@ export function SignUpForm() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const password = String(form.get("password") ?? "");
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
 
+    // `noValidate` — see the sign-in form: the browser's bubble is in the
+    // browser's language, so the refusals are ours.
+    if (!name || !email || !password) {
+      setErrorKey("errorFieldsRequired");
+      return;
+    }
     if (password.length < MIN_PASSWORD_LENGTH) {
       setErrorKey("errorPasswordTooShort");
       return;
@@ -38,8 +46,8 @@ export function SignUpForm() {
     setErrorKey(null);
 
     const { error } = await authClient.signUp.email({
-      name: String(form.get("name") ?? ""),
-      email: String(form.get("email") ?? ""),
+      name,
+      email,
       password,
       // The language they signed up in is the language we write to them in.
       // `role` is deliberately absent — it is `input: false`, so sending it
@@ -58,7 +66,7 @@ export function SignUpForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="name">{t("fullName")}</Label>
         <Input id="name" name="name" autoComplete="name" required />

@@ -48,6 +48,16 @@ export function PasswordForm() {
     // Checked here because the two fields never leave the browser together in
     // any request — the endpoint takes one new password and has no second one
     // to compare it against.
+    // `noValidate` on the form: the browser's own bubble is in the browser's
+    // language, not the page's, so these refusals are said here.
+    if (!currentPassword || !newPassword) {
+      setError(tAuth("errorFieldsRequired"));
+      return;
+    }
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      setError(tAuth("errorPasswordTooShort"));
+      return;
+    }
     if (newPassword !== confirm) {
       setError(tAuth("errorPasswordMismatch"));
       return;
@@ -69,7 +79,7 @@ export function PasswordForm() {
   }
 
   return (
-    <form action={submit} className="flex flex-col gap-4">
+    <form action={submit} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="currentPassword">{t("security.currentPassword")}</Label>
         <Input
