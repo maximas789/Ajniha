@@ -73,7 +73,16 @@ export async function ChartCard({
             for whether that held (thread 62) — `body.scrollWidth ===
             clientWidth` is.
           */}
-          <div className="relative overflow-x-auto">{children}</div>
+          {/* Focusable, because a box that scrolls and holds nothing to tab to
+              cannot be scrolled from a keyboard at all. */}
+          <div
+            role="region"
+            aria-label={title}
+            tabIndex={0}
+            className="relative overflow-x-auto"
+          >
+            {children}
+          </div>
         </>
       )}
 
@@ -89,7 +98,14 @@ export async function ChartCard({
         <summary className="text-muted-foreground hover:text-foreground inline-flex min-h-8 w-fit cursor-pointer items-center text-sm">
           {t("tableToggle")}
         </summary>
-        <div className="mt-3 relative overflow-x-auto">{table}</div>
+        <div
+          role="region"
+          aria-label={`${title} · ${t("tableToggle")}`}
+          tabIndex={0}
+          className="relative mt-3 overflow-x-auto"
+        >
+          {table}
+        </div>
       </details>
     </section>
   );

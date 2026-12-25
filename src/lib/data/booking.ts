@@ -2,7 +2,14 @@ import "server-only";
 
 import { and, asc, count, desc, eq, gte, inArray, lt, lte } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { booking, bookingCopilot, remoteId, zone } from "@/lib/db/schema";
+import {
+  booking,
+  bookingCopilot,
+  notification,
+  remoteId,
+  zone,
+} from "@/lib/db/schema";
+import type { Locale } from "@/lib/locale";
 import { isReviewer, type Session } from "@/lib/session";
 
 /** The statuses that hold a seat. Must match the partial unique indexes. */
@@ -33,6 +40,47 @@ export async function getBookingById(session: Session, id: string) {
   if (!row) return null;
   if (row.pilotUserId !== session.user.id && !isReviewer(session)) return null;
   return row;
+}
+
+/**
+ * Why a booking was cancelled, in the reader's language where both exist.
+ *
+ * The row keeps the language the decision was written in, which is right for a
+ * record and wrong for a pilot who reads the other one. When the authority
+ * closed or suspended a zone it wrote both, and the pilot's notification
+ * carries both, so the page reads the translation from there.
+ *
+ * **Only while the two agree.** If the notification's Arabic is not the reason
+ * on the row, it describes some other cancellation, and the row wins.
+ */
+export async function getCancellationReason(
+  session: Session,
+  bookingId: string,
+  locale: Locale,
+): Promise<string | null> {
+  const row = await getBookingById(session, bookingId);
+  if (!row?.cancellationReason) return null;
+  if (locale === "ar") return row.cancellationReason;
+
+  const [sent] = await db
+    .select({ params: notification.params })
+    .from(notification)
+    .where(
+      and(
+        eq(notification.userId, row.pilotUserId),
+        eq(notification.entityType, "booking"),
+        eq(notification.entityId, bookingId),
+        inArray(notification.type, ["zoneClosed", "zoneSuspended"]),
+      ),
+    )
+    .orderBy(desc(notification.createdAt))
+    .limit(1);
+
+  const params = sent?.params as { reasonAr?: unknown; reasonEn?: unknown } | null;
+  return params?.reasonAr === row.cancellationReason &&
+    typeof params.reasonEn === "string"
+    ? params.reasonEn
+    : row.cancellationReason;
 }
 
 export async function getBookingCopilots(session: Session, bookingId: string) {

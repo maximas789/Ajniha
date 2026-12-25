@@ -8,7 +8,11 @@ import {
   type TimelineStep,
 } from "@/components/booking/status-timeline";
 import { requireUser } from "@/lib/auth-guards";
-import { getBookingById, getBookingCopilots } from "@/lib/data/booking";
+import {
+  getBookingById,
+  getBookingCopilots,
+  getCancellationReason,
+} from "@/lib/data/booking";
 import { getDroneById, getRemoteIdForDrone } from "@/lib/data/drone";
 import { listActiveZones } from "@/lib/data/zone";
 import { SlotTime } from "@/components/booking/slot-time";
@@ -60,6 +64,7 @@ export default async function BookingDetailPage({
   ]);
   const remoteId = drone ? await getRemoteIdForDrone(session, drone.id) : null;
   const zone = zones.find((candidate) => candidate.id === row.zoneId) ?? null;
+  const cancellationReason = await getCancellationReason(session, row.id, locale);
 
   // `new Date()`, as everywhere else in this codebase — the window is decided
   // on the server's clock, never the browser's.
@@ -120,10 +125,10 @@ export default async function BookingDetailPage({
           <p className="text-sm whitespace-pre-wrap">{row.rejectionReason}</p>
         </section>
       ) : null}
-      {row.cancellationReason ? (
+      {cancellationReason ? (
         <section className="flex flex-col gap-2 bg-card rounded-xl border border-s-4 p-4">
           <h2 className="font-medium">{t("cancelledTitle")}</h2>
-          <p className="text-sm whitespace-pre-wrap">{row.cancellationReason}</p>
+          <p className="text-sm whitespace-pre-wrap">{cancellationReason}</p>
         </section>
       ) : null}
 

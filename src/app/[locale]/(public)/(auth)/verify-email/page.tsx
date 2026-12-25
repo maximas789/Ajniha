@@ -22,14 +22,15 @@ export default async function VerifyEmailPage({
     <Card>
       <CardHeader>
         <CardTitle>{t("verifyEmailTitle")}</CardTitle>
-        {/* F06 wired a real sender, so the flat "nothing will be sent" is no
-            longer true — but it still is when there's no API key. The notice
-            follows the env rather than the wave. */}
-        <CardDescription>
-          {emailConfigured
-            ? t("verifyEmailCheckInbox")
-            : t("emailNotConfigured")}
-        </CardDescription>
+        {/* Only while there is still a message to wait for. Somebody who has
+            followed the link already has it. The notice follows the env. */}
+        {token ? null : (
+          <CardDescription>
+            {emailConfigured
+              ? t("verifyEmailCheckInbox")
+              : t("emailNotConfigured")}
+          </CardDescription>
+        )}
       </CardHeader>
       <CardContent>
         <VerifyEmailState token={typeof token === "string" ? token : null} />

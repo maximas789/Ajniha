@@ -186,12 +186,10 @@ export const drone = pgTable(
     /**
      * **NULLABLE, and that nullability is the entire product.**
      *
-     * GACA registration requires a manufacturer serial number, which self-built
-     * and FPV aircraft do not have — so their operators cannot legally register
-     * anywhere. Ajniha replaces the serial with Remote ID.
+     * Self-built and FPV aircraft have no manufacturer serial number, so
+     * Ajniha identifies them by Remote ID instead.
      *
-     * The app-enforced rule is the exact inversion of GACA's: a serial number
-     * is required **only** when `buildType === 'commercial'`. Do not add a
+     * The app-enforced rule: a serial number is required **only** when `buildType === 'commercial'`. Do not add a
      * NOT NULL here. It is not an oversight.
      */
     serialNumber: text(),
