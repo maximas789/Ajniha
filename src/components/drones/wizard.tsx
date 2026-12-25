@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormProblem } from "@/components/form/field";
+import { Stepper } from "@/components/form/stepper";
 import type { PhotoRow } from "@/components/upload/photo-grid";
 import { useRouter } from "@/i18n/navigation";
 import { saveDroneDraftAction, submitDroneAction } from "@/lib/actions/drone";
@@ -217,17 +218,27 @@ export function DroneWizard({
         if (step === 5) return submit();
         setStep((current) => (current + 1) as Step);
       }}
-      className="flex flex-col gap-6"
+      className="bg-card flex flex-col gap-8 rounded-2xl border p-5 sm:p-8"
     >
+      <Stepper
+        /* Both numbers are pre-formatted. A bare `{step}` handed to ICU renders
+           Arabic-Indic digits under `ar` — open thread 22. */
+        label={t("stepOf", {
+          step: formatNumber(step, locale),
+          total: formatNumber(TOTAL_STEPS, locale),
+        })}
+        steps={[
+          t("stepType"),
+          t("stepSpecs"),
+          t("stepRemoteId"),
+          t("stepPhotos"),
+          t("stepReview"),
+        ]}
+        current={step}
+      />
+
       <div className="flex flex-col gap-1">
-        <p className="text-muted-foreground text-xs">
-          {/* Both pre-formatted — a bare `{step}` renders `١` under `ar`. */}
-          {t("stepOf", {
-            step: formatNumber(step, locale),
-            total: formatNumber(TOTAL_STEPS, locale),
-          })}
-        </p>
-        <h2 className="text-lg font-medium">{heading}</h2>
+        <h2 className="text-xl font-semibold">{heading}</h2>
         <p className="text-muted-foreground text-sm">{help}</p>
       </div>
 
@@ -278,7 +289,7 @@ export function DroneWizard({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 border-t pt-6">
         {step > 1 ? (
           <Button
             type="button"

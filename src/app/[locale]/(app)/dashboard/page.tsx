@@ -1,3 +1,4 @@
+import { CalendarPlus, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { locale as localeParam } from "next/root-params";
 import {
@@ -27,7 +28,6 @@ import {
 import { listMyDrones, listPhotoAndRemoteIdForDrones } from "@/lib/data/drone";
 import { getMyProfile } from "@/lib/data/pilot";
 import { toLocale } from "@/lib/locale";
-import { isReviewer } from "@/lib/session";
 import type { Metadata } from "next";
 import { privatePageTitle } from "@/lib/site/metadata";
 
@@ -128,12 +128,27 @@ export default async function DashboardPage() {
   });
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 p-4 sm:p-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-muted-foreground text-sm">
-          {t("welcome", { name: session.user.name })}
-        </p>
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-6 sm:py-10">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <p className="text-muted-foreground">{t("title")}</p>
+          <h1 className="text-3xl font-semibold">
+            {t("welcome", { name: session.user.name })}
+          </h1>
+        </div>
+        {/* Not on day one: the steps below carry the only button that works. */}
+        {dayOne ? null : (
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink variant="outline" href="/drones/new">
+              <Plus aria-hidden />
+              {t("registerDrone")}
+            </ButtonLink>
+            <ButtonLink href="/bookings/new">
+              <CalendarPlus aria-hidden />
+              {t("bookAFlight")}
+            </ButtonLink>
+          </div>
+        )}
       </header>
 
       <ActionRequired items={actions} />
@@ -141,7 +156,8 @@ export default async function DashboardPage() {
       {dayOne ? (
         <Onboarding steps={onboardingSteps(profileComplete)} />
       ) : (
-        <>
+        <div className="grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <div className="flex flex-col gap-8">
           {nextFlight ? (
             <NextFlight
               bookingId={nextFlight.id}
@@ -170,20 +186,21 @@ export default async function DashboardPage() {
               locale={locale}
             />
           ) : (
-            <section className="flex flex-col gap-3 rounded-lg border p-5">
-              <h2 className="text-lg font-medium">{t("nextFlight")}</h2>
-              <p className="text-muted-foreground text-sm">{t("noUpcoming")}</p>
-              <ButtonLink href="/bookings/new" size="sm" className="self-start">
-                {t("bookAFlight")}
-              </ButtonLink>
+            <section className="bg-card flex items-center gap-4 rounded-2xl border border-dashed p-6">
+              <CalendarPlus
+                aria-hidden
+                className="text-muted-foreground size-6 shrink-0"
+              />
+              <div className="flex flex-col gap-1">
+                <h2 className="text-lg font-semibold">{t("nextFlight")}</h2>
+                <p className="text-muted-foreground">{t("noUpcoming")}</p>
+              </div>
             </section>
           )}
 
-          <DroneSummary drones={droneRows(drones, droneMeta)} locale={locale} />
-
           <section className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-medium">{t("recentBookings")}</h2>
+              <h2 className="text-lg font-semibold">{t("recentBookings")}</h2>
               <Link
                 href="/bookings"
                 className="text-sm underline underline-offset-4"
@@ -216,30 +233,11 @@ export default async function DashboardPage() {
               </ul>
             )}
           </section>
-        </>
-      )}
+          </div>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">{t("quickActions")}</h2>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/drones/new">{t("registerDrone")}</ButtonLink>
-          <ButtonLink variant="outline" href="/zones">
-            {t("openMap")}
-          </ButtonLink>
-          <ButtonLink variant="outline" href="/bookings/new">
-            {t("bookAFlight")}
-          </ButtonLink>
-          {/**
-           * The reviewer's door, and only for a reviewer. It was on the Wave 3
-           * placeholder and stays — F22 builds what is behind it.
-           */}
-          {isReviewer(session) ? (
-            <ButtonLink variant="outline" href="/admin">
-              {t("adminArea")}
-            </ButtonLink>
-          ) : null}
+          <DroneSummary drones={droneRows(drones, droneMeta)} locale={locale} />
         </div>
-      </section>
+      )}
     </main>
   );
 }

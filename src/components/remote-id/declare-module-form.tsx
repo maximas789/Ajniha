@@ -86,7 +86,7 @@ export function DeclareModuleForm({
    */
   if (declarationId) {
     return (
-      <div className="flex flex-col gap-3 rounded-lg border p-4">
+      <div className="flex flex-col gap-3 bg-card rounded-xl border p-4">
         <p className="text-sm font-medium">{t("declaredPendingTitle")}</p>
         <p className="text-muted-foreground text-sm">{t("declaredPendingBody")}</p>
 
@@ -116,7 +116,7 @@ export function DeclareModuleForm({
 
   return (
     <form
-      className="flex flex-col gap-4 rounded-lg border p-4"
+      className="flex flex-col gap-4 bg-card rounded-xl border p-4"
       onSubmit={(event) => {
         event.preventDefault();
         startTransition(async () => {

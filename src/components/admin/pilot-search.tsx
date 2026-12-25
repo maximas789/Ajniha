@@ -94,7 +94,7 @@ export function PilotSearch({
   return (
     <div className="flex flex-col gap-4">
       <form
-        className="flex flex-col gap-3 rounded-lg border p-4"
+        className="flex flex-col gap-3 bg-card rounded-xl border p-4"
         role="search"
         aria-label={t("pilotsSearchLabel")}
         onSubmit={(event) => {
@@ -137,7 +137,7 @@ export function PilotSearch({
           {kind === "recent" ? t("pilotsNone") : t("pilotsEmpty")}
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <div className="bg-card relative overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[40rem] border-collapse text-sm">
             <caption className="sr-only">{t("pilotsTitle")}</caption>
             <thead className="bg-muted/50">

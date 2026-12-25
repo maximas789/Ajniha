@@ -202,8 +202,11 @@ describe("hours and closures", () => {
       query({ slotStart: at(21), slotEnd: at(22), now: at(20) }),
       context(),
     );
+    // 07:00, not 06:00: the zone opens at six, but on 16 March the sun rises a
+    // few minutes later and this zone refuses night flying. The 06:00 slot would
+    // be offered here and then turned down by this same function.
     expect(decision.nextOpenAt).toBe(
-      riyadhInstant("2026-03-16", 6 * 60).toISOString(),
+      riyadhInstant("2026-03-16", 7 * 60).toISOString(),
     );
   });
 

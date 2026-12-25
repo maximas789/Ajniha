@@ -39,14 +39,11 @@ export function CapacityMeter({
           style={{ inlineSize: `${fraction * 100}%` }}
         />
       </span>
-      {/**
-       * `dir="ltr"` on the fraction: `2 / 4` inside an Arabic paragraph
-       * otherwise reorders to `4 / 2`, which reads as a slot with more seats
-       * taken than it has.
-       */}
-      <span dir="ltr" className="text-xs tabular-nums">
-        {t("capacityOf", {
-          taken: formatNumber(taken, locale),
+      {/* The number a pilot is after is how many places are left, said in
+          words. A bare "0 / 3" read as none available. */}
+      <span className="text-muted-foreground text-xs">
+        {t("placesLeft", {
+          left: formatNumber(Math.max(0, capacity - taken), locale),
           capacity: formatNumber(capacity, locale),
         })}
       </span>

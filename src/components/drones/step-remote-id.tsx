@@ -33,7 +33,7 @@ export function StepRemoteId() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2 rounded-lg border p-4">
+      <div className="flex flex-col gap-2 bg-card rounded-xl border p-4">
         <h3 className="text-sm font-medium">{t("remoteIdAjnihaTitle")}</h3>
         <p className="text-muted-foreground text-sm">{t("remoteIdAjnihaBody")}</p>
       </div>

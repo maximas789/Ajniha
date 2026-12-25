@@ -33,7 +33,7 @@ export function VerificationStatus({
   const t = useTranslations("profile");
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg border p-4">
+    <section className="flex flex-col gap-3 bg-card rounded-xl border p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-medium">{t("verificationTitle")}</h2>
         {verifiedAt ? (

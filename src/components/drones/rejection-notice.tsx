@@ -53,7 +53,7 @@ export function RejectionNotice({
       // `alert`, not a plain region: this is the answer to something the pilot
       // submitted and waited for, and it must be announced rather than found.
       role="alert"
-      className="border-destructive flex flex-col gap-3 rounded-lg border p-4"
+      className="border-destructive flex flex-col gap-3 bg-card rounded-xl border p-4"
     >
       <div className="flex flex-col gap-1">
         <h2 className="text-destructive text-sm font-medium">

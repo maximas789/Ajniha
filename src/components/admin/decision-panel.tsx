@@ -149,7 +149,7 @@ export function DecisionPanel({
 
   if (mode === "idle") {
     return (
-      <div className="flex flex-col gap-4 rounded-lg border p-4">
+      <div className="flex flex-col gap-4 bg-card rounded-xl border p-4">
         <div>
           <h2 className="font-medium">{t("decisionTitle")}</h2>
           <p className="text-muted-foreground text-sm">{t("decisionIntro")}</p>
@@ -201,7 +201,7 @@ export function DecisionPanel({
   }
 
   return (
-    <div className="border-destructive flex flex-col gap-4 rounded-lg border p-4">
+    <div className="border-destructive flex flex-col gap-4 bg-card rounded-xl border p-4">
       <div>
         <h2 className="font-medium">{t("rejectTitle")}</h2>
         <p className="text-muted-foreground text-sm">{t("rejectIntro")}</p>

@@ -13,11 +13,11 @@ import { Badge } from "@/components/ui/badge";
  * than each choosing their own tint.
  */
 
-const VARIANT: Record<string, "default" | "secondary" | "outline" | "destructive"> =
+const VARIANT: Record<string, "success" | "warning" | "secondary" | "outline" | "destructive"> =
   {
     draft: "outline",
-    pending: "secondary",
-    approved: "default",
+    pending: "warning",
+    approved: "success",
     rejected: "destructive",
     expired: "outline",
     revoked: "destructive",

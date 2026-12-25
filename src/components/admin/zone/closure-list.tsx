@@ -92,7 +92,7 @@ export function ClosureList({
   const at = new Date(now).getTime();
 
   return (
-    <section className="flex flex-col gap-4 rounded-lg border p-4">
+    <section className="flex flex-col gap-4 bg-card rounded-xl border p-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-medium">{t("closuresHeading")}</h2>
         <p className="text-muted-foreground text-sm">{t("closuresIntro")}</p>

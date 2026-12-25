@@ -71,7 +71,7 @@ export function NotificationToggles({
       {shown.map((row) => (
         <div
           key={row.category}
-          className="flex flex-col gap-3 rounded-lg border p-4"
+          className="flex flex-col gap-3 bg-card rounded-xl border p-4"
         >
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium">

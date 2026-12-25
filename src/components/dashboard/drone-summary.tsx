@@ -38,7 +38,7 @@ export async function DroneSummary({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-medium">{t("myDrones")}</h2>
+        <h2 className="text-lg font-semibold">{t("myDrones")}</h2>
         <Link href="/drones" className="text-sm underline underline-offset-4">
           {t("seeAll")}
         </Link>
@@ -47,15 +47,15 @@ export async function DroneSummary({
       {drones.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t("noDrones")}</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
           {drones.map((drone) => (
             <li key={drone.id}>
               <Link
                 href={`/drones/${drone.id}`}
-                className="hover:border-ring flex flex-col gap-2 rounded-lg border p-4 transition-colors"
+                className="bg-card hover:border-ring flex flex-col gap-2 rounded-xl border p-4 transition-colors"
               >
                 <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <span className="font-medium">{drone.nickname}</span>
+                  <span className="font-semibold">{drone.nickname}</span>
                   <DroneStatusBadge status={drone.status} />
                 </span>
 

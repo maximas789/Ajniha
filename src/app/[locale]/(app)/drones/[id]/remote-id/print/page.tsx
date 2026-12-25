@@ -69,7 +69,7 @@ export default async function RemoteIdPrintPage({
   const validUntil = drone.registrationExpiresAt;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       {/* Everything in this block is screen-only — see `.print-hidden`. */}
       <div className="print-hidden flex flex-col gap-3">
         <Link href={`/drones/${drone.id}/remote-id`} className="text-sm underline">

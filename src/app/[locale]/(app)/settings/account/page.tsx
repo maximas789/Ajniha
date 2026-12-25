@@ -53,11 +53,11 @@ export default async function AccountSettingsPage() {
       {block === null ? (
         <DeleteAccount email={session.user.email} locale={locale} />
       ) : block.reason === "last_admin" ? (
-        <p className="border-destructive/50 rounded-lg border p-4 text-sm">
+        <p className="border-destructive/50 bg-card rounded-xl border p-4 text-sm">
           {t("account.blockedLastAdmin")}
         </p>
       ) : (
-        <div className="border-destructive/50 flex flex-col gap-2 rounded-lg border p-4">
+        <div className="border-destructive/50 flex flex-col gap-2 bg-card rounded-xl border p-4">
           <p className="text-sm">{t("account.blockedBookings")}</p>
           {/**
            * The bookings, named. A pilot holding four cannot act on "you have

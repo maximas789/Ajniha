@@ -220,7 +220,7 @@ function ZoneFacts({
     <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
       <div className="flex justify-between gap-3 sm:block">
         <dt className="text-muted-foreground">{t("ceiling")}</dt>
-        <dd dir="ltr" className="text-start">
+        <dd className="text-start">
           {zone.ceilingAglM === null
             ? t("ceilingNone")
             : formatAltitude(zone.ceilingAglM, locale)}
@@ -229,7 +229,7 @@ function ZoneFacts({
 
       <div className="flex justify-between gap-3 sm:block">
         <dt className="text-muted-foreground">{t("requestedAltitude")}</dt>
-        <dd dir="ltr" className="text-start">
+        <dd className="text-start">
           {formatAltitude(altitudeAglM, locale)}
         </dd>
       </div>

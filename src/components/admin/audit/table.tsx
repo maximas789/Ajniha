@@ -51,7 +51,7 @@ export function AuditTable({
   const tRoles = useTranslations("roles");
 
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[44rem] text-sm">
         <caption className="sr-only">{t("tableCaption")}</caption>
         <thead>

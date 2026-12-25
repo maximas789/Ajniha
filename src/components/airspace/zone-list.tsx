@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { ZoneRow } from "@/components/airspace/zone-drawing";
+import { groupHours } from "@/lib/airspace/group-hours";
 import { ZONE_FILL } from "@/lib/maps/zone-palette";
 import { formatAltitude, formatMinuteOfDay, formatWeekday } from "@/lib/format";
 import type { Locale } from "@/lib/locale";
@@ -58,7 +59,7 @@ export async function ZoneList({
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-14">
       {KIND_ORDER.map((kind) => {
         const inKind = zones.filter((zone) => zone.kind === kind);
         if (inKind.length === 0) return null;
@@ -72,7 +73,7 @@ export async function ZoneList({
                   className="size-3 rounded-sm"
                   style={{ backgroundColor: ZONE_FILL[kind] }}
                 />
-                <h2 className="text-xl font-semibold">
+                <h2 className="text-2xl font-semibold">
                   {tLanding(`zoneKinds.${kind}`)}
                 </h2>
               </div>
@@ -81,15 +82,21 @@ export async function ZoneList({
               </p>
             </div>
 
-            <ul className="flex flex-col gap-4">
+            <ul
+              className={
+                kind === "permitted"
+                  ? "grid gap-4 lg:grid-cols-2"
+                  : "grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              }
+            >
               {inKind.map((zone) => (
                 <li
                   key={zone.id}
-                  className="bg-card flex flex-col gap-4 rounded-lg border p-5"
+                  className="bg-card flex flex-col gap-4 rounded-2xl border p-5"
                 >
                   <div className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h3 className="text-lg font-medium">
+                      <h3 className="text-lg font-semibold">
                         {locale === "ar" ? zone.nameAr : zone.nameEn}
                       </h3>
                       {/* A code is a code: Latin, LTR, monospace in both. */}
@@ -178,6 +185,7 @@ export async function ZoneList({
                         heading={t("hours")}
                         emptyLabel={t("hoursUnpublished")}
                         closedLabel={t("closedAllDay")}
+                        rangeLabel={(from, to) => t("dayRange", { from, to })}
                       />
                     </>
                   ) : (
@@ -218,62 +226,50 @@ async function Hours({
   heading,
   emptyLabel,
   closedLabel,
+  rangeLabel,
 }: {
   hours: readonly HourRow[];
   locale: Locale;
   heading: string;
   emptyLabel: string;
   closedLabel: string;
+  /** "Sunday to Wednesday", from two already-formatted names. */
+  rangeLabel: (from: string, to: string) => string;
 }) {
   if (hours.length === 0) {
     return <p className="text-muted-foreground text-sm">{emptyLabel}</p>;
   }
 
-  const weekdays = [0, 1, 2, 3, 4, 5, 6] as const;
-
   return (
     <div className="flex flex-col gap-2 border-t pt-4">
       <h4 className="text-sm font-medium">{heading}</h4>
-      {/**
-       * **One column, not two.** A two-column week reflows row-major, so the
-       * days zig-zag across the grid and the times land in two separate
-       * alignments — the eye has to hop to compare Thursday with Friday, which
-       * is the exact comparison somebody planning a flight is making. Seven
-       * short rows read straight down.
-       */}
-      <dl className="flex flex-col gap-1">
-        {weekdays.map((weekday) => {
-          const windows = hours
-            .filter((hour) => hour.weekday === weekday)
-            .sort((a, b) => a.opensMinute - b.opensMinute);
-
-          return (
-            <div key={weekday} className="flex items-baseline gap-4">
-              <dt className="text-muted-foreground w-24 shrink-0 text-sm">
-                {formatWeekday(weekday, locale)}
-              </dt>
-              {/**
-               * `dir="ltr"` on the times only. `06:00 – 11:00` is a range of
-               * numerals, and in an RTL paragraph the bidi algorithm reorders
-               * the two ends around the dash — so a zone that opens at 06:00
-               * and closes at 11:00 reads as opening at 11:00.
-               */}
-              <dd dir="ltr" className="text-sm">
-                {windows.length === 0
-                  ? closedLabel
-                  : windows
-                      .map(
-                        (window) =>
-                          `${formatMinuteOfDay(window.opensMinute, locale)} – ${formatMinuteOfDay(
-                            window.closesMinute,
-                            locale,
-                          )}`,
-                      )
-                      .join(", ")}
-              </dd>
-            </div>
-          );
-        })}
+      <dl className="flex flex-col gap-1.5 text-sm">
+        {groupHours(hours).map((group) => (
+          <div
+            key={group.from}
+            className="flex flex-wrap items-baseline justify-between gap-x-4"
+          >
+            <dt className="text-muted-foreground">
+              {group.from === group.to
+                ? formatWeekday(group.from, locale)
+                : rangeLabel(
+                    formatWeekday(group.from, locale),
+                    formatWeekday(group.to, locale),
+                  )}
+            </dt>
+            {/* Each window is its own isolated run: a comma-joined LTR string
+                inside an RTL line reorders around the separator. */}
+            <dd className="flex flex-wrap gap-x-3 tabular-nums">
+              {group.windows.length === 0
+                ? closedLabel
+                : group.windows.map((window) => (
+                    <bdi key={window.opensMinute} dir="ltr">
+                      {`${formatMinuteOfDay(window.opensMinute, locale)} – ${formatMinuteOfDay(window.closesMinute, locale)}`}
+                    </bdi>
+                  ))}
+            </dd>
+          </div>
+        ))}
       </dl>
     </div>
   );

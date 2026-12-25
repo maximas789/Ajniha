@@ -39,7 +39,7 @@ export function SettingsSectionNav({
        * the start of every line, which is the failure that is hardest to spot
        * and worst to live with.
        */}
-      <ul className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible md:border-s md:ps-4">
+      <ul className="flex gap-1 relative overflow-x-auto md:flex-col md:overflow-visible md:border-s md:ps-4">
         {sections.map((section) => {
           const active = pathname === section.href;
           return (

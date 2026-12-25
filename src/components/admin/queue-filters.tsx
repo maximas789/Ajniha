@@ -49,7 +49,7 @@ export function QueueFilters({
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-lg border p-4"
+      className="flex flex-col gap-3 bg-card rounded-xl border p-4"
       // A search form, announced as one.
       role="search"
       aria-label={t("filtersLabel")}

@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -29,8 +30,8 @@ export async function Onboarding({ steps }: { steps: readonly OnboardingStep[] }
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 className="text-lg font-medium">{t("onboardingTitle")}</h2>
-        <p className="text-muted-foreground text-sm">{t("onboardingIntro")}</p>
+        <h2 className="text-xl font-semibold">{t("onboardingTitle")}</h2>
+        <p className="text-muted-foreground">{t("onboardingIntro")}</p>
       </div>
 
       <ol className="flex flex-col gap-3">
@@ -38,21 +39,30 @@ export async function Onboarding({ steps }: { steps: readonly OnboardingStep[] }
           <li
             key={step.key}
             className={[
-              "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border p-4",
-              step.href ? "" : "opacity-70",
+              "bg-card flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border p-5",
+              step.href ? "border-primary border-2" : "",
             ].join(" ")}
           >
-            <span className="flex items-baseline gap-3">
+            <span className="flex items-center gap-4">
               {/**
                * The number is `aria-hidden`: the `<ol>` already announces the
                * position, and a screen reader saying "1. 1. Complete your
                * profile" is the ordered list read twice.
                */}
-              <span aria-hidden className="text-muted-foreground tabular-nums">
-                {index + 1}
+              <span
+                aria-hidden
+                className={`flex size-10 shrink-0 items-center justify-center rounded-full font-semibold tabular-nums ${
+                  step.href
+                    ? "bg-primary text-primary-foreground"
+                    : step.done
+                      ? "bg-success-surface text-success"
+                      : "bg-muted text-muted-foreground"
+                }`}
+              >
+                {step.done ? <Check className="size-5" /> : index + 1}
               </span>
               <span className="flex flex-col">
-                <span className={step.done ? "text-muted-foreground line-through" : ""}>
+                <span className={step.done ? "text-muted-foreground" : "font-semibold"}>
                   {t(`onboarding.${step.key}` as never)}
                 </span>
                 <span className="text-muted-foreground text-sm">
@@ -62,7 +72,7 @@ export async function Onboarding({ steps }: { steps: readonly OnboardingStep[] }
             </span>
 
             {step.href ? (
-              <ButtonLink href={step.href} size="sm">
+              <ButtonLink href={step.href}>
                 {t(`onboardingCta.${step.key}` as never)}
               </ButtonLink>
             ) : null}

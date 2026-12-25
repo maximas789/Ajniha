@@ -58,7 +58,7 @@ export function RevealDialog({
 
   if (revealed) {
     return (
-      <div className="border-destructive flex flex-col gap-2 rounded-lg border p-4">
+      <div className="border-destructive flex flex-col gap-2 bg-card rounded-xl border p-4">
         <h3 className="font-medium">{tRemote("revealResult")}</h3>
         <dl className="grid gap-1 text-sm">
           <Row label={tRemote("ownerName")} value={revealed.ownerNameAr} />
@@ -97,7 +97,7 @@ export function RevealDialog({
   }
 
   return (
-    <div className="border-destructive flex flex-col gap-3 rounded-lg border p-4">
+    <div className="border-destructive flex flex-col gap-3 bg-card rounded-xl border p-4">
       <div>
         <h3 className="font-medium">{tRemote("revealTitle")}</h3>
         <p className="text-muted-foreground text-sm">{t("revealLoggedNotice")}</p>

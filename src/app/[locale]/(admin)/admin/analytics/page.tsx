@@ -1,7 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import { locale as localeParam } from "next/root-params";
-import { SignOutButton } from "@/components/auth/sign-out-button";
-import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ProposalNotice } from "@/components/proposal-notice";
 import { DateRange } from "@/components/admin/analytics/date-range";
 import { ExportCsv } from "@/components/admin/analytics/export-csv";
@@ -58,15 +56,11 @@ export default async function AdminAnalyticsPage({
   ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <h1 className="text-3xl font-semibold">{t("title")}</h1>
           <p className="text-muted-foreground text-sm">{t("intro")}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <LocaleSwitcher />
-          <SignOutButton />
         </div>
       </header>
 
@@ -110,7 +104,7 @@ export default async function AdminAnalyticsPage({
           locale={locale}
         />
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
           <OutcomesChart
             rows={data.outcomes}
             window={data.window}
@@ -123,7 +117,7 @@ export default async function AdminAnalyticsPage({
 
         <UtilisationHeatmap cells={data.utilisation} locale={locale} />
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
           <NoShowLine rows={data.noShow} window={data.window} locale={locale} />
           <ResolutionsLine
             rows={data.resolutions}

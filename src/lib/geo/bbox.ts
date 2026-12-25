@@ -1,4 +1,4 @@
-import type { BoundingBox, Geometry, LinearRing } from "./index";
+import type { BoundingBox, Geometry, LinearRing, Position } from "./index";
 
 /**
  * The **one** implementation of bbox derivation. The seed uses it (F04) and so
@@ -97,4 +97,9 @@ export function assertRingsClosed(geometry: Geometry, label: string) {
       throw new Error(`${label}: ring is not closed`);
     }
   }
+}
+
+/** The middle of a box, as a `[lng, lat]` position. Used for sun times. */
+export function bboxCentre(bbox: BoundingBox): Position {
+  return [(bbox.minLng + bbox.maxLng) / 2, (bbox.minLat + bbox.maxLat) / 2];
 }

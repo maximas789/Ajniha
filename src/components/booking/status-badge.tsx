@@ -16,10 +16,10 @@ import { Badge } from "@/components/ui/badge";
  * to whoever reads the record next.
  */
 
-const VARIANT: Record<string, "default" | "secondary" | "outline" | "destructive"> =
+const VARIANT: Record<string, "success" | "warning" | "secondary" | "outline" | "destructive"> =
   {
-    pending: "secondary",
-    approved: "default",
+    pending: "warning",
+    approved: "success",
     rejected: "destructive",
     cancelled: "outline",
     completed: "secondary",

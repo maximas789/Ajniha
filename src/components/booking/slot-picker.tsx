@@ -30,6 +30,7 @@ const UNAVAILABLE: Record<SlotState, string> = {
   closed: "slotClosed",
   past: "slotPast",
   blocked: "slotBlocked",
+  night: "slotNight",
 };
 
 export function SlotPicker({
@@ -80,13 +81,13 @@ export function SlotPicker({
               aria-pressed={isSelected}
               onClick={() => onSelect(slot.slotStart)}
               className={[
-                "flex w-full flex-col gap-1.5 rounded-lg border p-3 text-start transition-colors",
+                "flex w-full flex-col gap-1.5 rounded-xl border p-4 text-start transition-colors",
                 available
-                  ? "hover:border-ring cursor-pointer"
+                  ? "bg-card hover:border-ring cursor-pointer"
                   : // Struck through and desaturated: two signals, because
                     // opacity alone is the "merely dimmed" this must not be.
                     "border-dashed opacity-70 cursor-not-allowed",
-                isSelected ? "border-primary ring-3 ring-ring/40" : "",
+                isSelected ? "border-primary bg-accent ring-1 ring-primary" : "",
               ].join(" ")}
             >
               {/**

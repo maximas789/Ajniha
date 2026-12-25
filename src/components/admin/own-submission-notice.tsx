@@ -21,7 +21,7 @@ export function OwnSubmissionNotice() {
 
   return (
     <div
-      className="border-s-4 flex flex-col gap-2 rounded-lg border p-4"
+      className="border-s-4 flex flex-col gap-2 bg-card rounded-xl border p-4"
       role="note"
     >
       <h2 className="font-medium">{t("ownSubmissionTitle")}</h2>

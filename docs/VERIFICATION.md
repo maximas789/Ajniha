@@ -15,6 +15,25 @@ unrelated app on this machine (BUILD-LOG thread 3), and `.env` sets both
 
 ---
 
+## Session 53 — after the redesign — 2026-12-25
+
+Run against `pnpm build && PORT=3001 pnpm start` on a local Postgres.
+
+| Check | Result |
+|---|---|
+| `pnpm lint` · `pnpm typecheck` · `pnpm build` | clean; 2162 message keys in sync |
+| `pnpm test` | 1127/1127 |
+| `verify:fresh-db` | every migration applied to an empty database |
+| `verify:routes` | 126/126 (a first run beside `verify:scan-page` got one 429 from the rate limit that script trips) |
+| `verify:two-accounts` · `verify:no-keys` | 25/25 · 12/12 |
+| `verify:scan-page` · `verify:qr` | 19/19 · 10/10, local stickers only |
+| Browser journey, Arabic and English | sign-up → profile → drone → approval → identity check → confirmed booking, no page or console errors |
+| 390 px pass, Arabic, 22 pages | no sideways scrolling |
+| Print page | card and three sticker sizes render |
+
+**Not run:** the real basemap (host blocked in the sandbox), real email, Vercel
+Blob, an Inngest run, and a native read of the new Arabic strings.
+
 ## Re-verified after the fixes — 2026-08-25
 
 Four defects were fixed after F31a's gate first passed, so the gate was re-run

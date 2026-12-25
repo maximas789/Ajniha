@@ -53,7 +53,9 @@
     "signOut": "Sign out",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "mainMenu": "Main menu",
+    "review": "Review"
   },
   "landing": {
     "heroTitle": "Your self-built drone deserves a legal registration",
@@ -139,7 +141,16 @@
     "footerLine": "Ajniha — a proposed platform for drone registration and airspace booking.",
     "mapCta": "All zones and their hours",
     "stepsCta": "Read the whole path",
-    "remoteIdCta": "How Remote ID works"
+    "remoteIdCta": "How Remote ID works",
+    "cardCodeShort": "Remote ID",
+    "swap": {
+      "today": "Registration today",
+      "serialLabel": "Manufacturer serial number",
+      "serialEmpty": "None: you built it yourself",
+      "todayResult": "The field stays empty, so registration stops here.",
+      "ajniha": "Registration with Ajniha",
+      "ajnihaResult": "A code issued to the aircraft on approval, and fixed to its frame."
+    }
   },
   "howItWorks": {
     "pageTitle": "How it works",
@@ -808,7 +819,8 @@
     "howItWorksCta": "See how it works",
     "mapLoading": "Loading the map…",
     "mapLabel": "Map of flight zones in Riyadh",
-    "mapTileFailure": "The map background could not be loaded. The zones are drawn on a plain background instead; their boundaries and details are unaffected."
+    "mapTileFailure": "The map background could not be loaded. The zones are drawn on a plain background instead; their boundaries and details are unaffected.",
+    "dayRange": "{from} – {to}"
   },
   "map": {
     "title": "Airspace map",
@@ -858,8 +870,8 @@
     "newIntro": "Pick a slot in a permitted zone. The airspace is checked again when you confirm.",
     "noZones": "No permitted zones are published yet.",
     "stepOf": "Step {step} of {total}",
-    "stepZone": "Zone and day",
-    "stepSlot": "Slot",
+    "stepZone": "Area",
+    "stepSlot": "Day and time",
     "stepDrone": "Aircraft",
     "stepDetails": "Flight details",
     "stepSafety": "Safety acknowledgement",
@@ -929,7 +941,20 @@
       "photography": "Photography",
       "inspection": "Inspection",
       "research": "Research"
-    }
+    },
+    "slotNight": "Before sunrise or after sunset",
+    "placesLeft": "{left} of {capacity} places left",
+    "dayFinished": "Nothing is available on this day. Pick another day above.",
+    "zoneInstant": "Instant approval",
+    "zoneReviewed": "Reviewed by a person",
+    "zoneCeiling": "Up to {ceiling}",
+    "identityPendingTitle": "Your identity is being reviewed",
+    "identityPendingBody": "A person checks your identity document before your first booking. You will get a notification when they decide, and then you can book here.",
+    "identityPendingCta": "View my profile",
+    "noDroneTitle": "You need an approved drone",
+    "noDroneBody": "A booking belongs to an approved drone with an active Remote ID. Register one, or check where your request stands.",
+    "noDroneRegister": "Register a drone",
+    "noDroneView": "View my drones"
   },
   "bookings": {
     "title": "Booking",

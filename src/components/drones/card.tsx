@@ -50,7 +50,7 @@ export function DroneCard({
 
   return (
     <li
-      className={`flex flex-col gap-3 rounded-lg border p-4 ${
+      className={`bg-card hover:border-ring relative flex flex-col gap-4 rounded-2xl border p-5 transition-colors ${
         expiringSoon ? "border-destructive" : ""
       }`}
     >
@@ -69,13 +69,13 @@ export function DroneCard({
             <img
               src={photoUrl}
               alt=""
-              className="size-16 shrink-0 rounded-md object-cover"
+              className="size-20 shrink-0 rounded-xl object-cover"
             />
           ) : (
-            <div className="bg-muted size-16 shrink-0 rounded-md" />
+            <div className="bg-muted size-20 shrink-0 rounded-xl" />
           )}
           <div className="flex flex-col gap-0.5">
-            <span className="text-sm font-medium">{drone.nickname}</span>
+            <span className="text-lg font-semibold">{drone.nickname}</span>
             {makeModel ? (
               <span className="text-muted-foreground text-xs">{makeModel}</span>
             ) : null}
@@ -162,7 +162,8 @@ export function DroneCard({
        * The name of the aircraft is what the pilot is choosing.
        */}
       <div>
-        <Link href={`/drones/${drone.id}`} className="text-sm underline">
+        <Link href={`/drones/${drone.id}`} /* Stretched over the card, so the whole thing is the target. */
+          className="text-primary text-sm font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:underline">
           {t("viewDrone", { nickname: drone.nickname })}
         </Link>
       </div>

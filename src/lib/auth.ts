@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { after } from "next/server";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -77,6 +78,25 @@ function deliverAfterResponse(
 }
 
 /**
+ * **A Vercel preview has no secret, and without one every page fails.** The
+ * secrets are set for Production only, on purpose. Better Auth refuses to start
+ * without a secret, and every public page asks who is signed in, so a preview
+ * link answered 500 with an error code and nothing else.
+ *
+ * A preview gets a random secret made when its server starts. It is as strong
+ * as a real one and dies with the server, so a preview is for looking: a
+ * sign-in there will not last. **Only `preview` qualifies.** Production without
+ * a secret must still refuse to run.
+ */
+function authSecret(): string | undefined {
+  const configured = process.env.BETTER_AUTH_SECRET;
+  if (configured) return configured;
+  return process.env.VERCEL_ENV === "preview"
+    ? randomBytes(32).toString("hex")
+    : undefined;
+}
+
+/**
  * Better Auth — the one place accounts, sessions and roles are defined.
  *
  * **Editing this file is a three-step change, not one.** Re-run all three or
@@ -91,6 +111,7 @@ function deliverAfterResponse(
  */
 export const auth = betterAuth({
   appName: "Ajniha",
+  secret: authSecret(),
 
   database: drizzleAdapter(db, {
     provider: "pg",

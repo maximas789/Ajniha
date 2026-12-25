@@ -45,8 +45,8 @@ export function QueueTabs({
   const t = useTranslations("review");
 
   return (
-    <nav aria-label={t("tabsLabel")} className="border-b">
-      <ul className="-mb-px flex flex-wrap gap-1">
+    <nav aria-label={t("tabsLabel")} className="-mx-4 relative overflow-x-auto border-b px-4 sm:mx-0 sm:px-0">
+      <ul className="flex w-max gap-1">
         <Tab href="/admin" current={active === "drones"} count={droneCount}>
           {t("tabDrones")}
         </Tab>
@@ -135,9 +135,9 @@ function Tab({
           `border-b-2` on both states, transparent when inactive, so the label
           does not shift by two pixels as a reviewer moves between the tabs.
         */
-        className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm ${
+        className={`flex items-center gap-2 border-b-2 px-3 py-3 text-sm whitespace-nowrap ${
           current
-            ? "border-foreground font-medium"
+            ? "border-primary text-primary font-medium"
             : "text-muted-foreground hover:text-foreground border-transparent"
         }`}
       >

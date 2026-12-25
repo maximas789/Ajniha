@@ -78,7 +78,7 @@ export default async function SecuritySettingsPage() {
            * devices days later. Before this branch existed the refusal was an
            * unhandled throw and the whole page rendered blank.
            */
-          <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+          <p className="text-muted-foreground bg-card rounded-xl border p-4 text-sm">
             {t("security.sessionsNeedFreshSignIn")}
           </p>
         )}

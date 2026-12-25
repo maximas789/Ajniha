@@ -59,7 +59,7 @@ export default async function NotificationSettingsPage() {
        * so the page states the fact and leaves the controls to the three
        * things that really are optional.
        */}
-      <p className="rounded-lg border p-4 text-sm">
+      <p className="bg-card rounded-xl border p-4 text-sm">
         {t("notifications.decisionsAlways")}
       </p>
 

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { locale as localeParam } from "next/root-params";
+import { AppHeader } from "@/components/layout/app-header";
 import { requireReviewer } from "@/lib/auth-guards";
+import { toLocale } from "@/lib/locale";
 import { PRIVATE_ROBOTS } from "@/lib/site/metadata";
 
 /**
@@ -32,7 +35,13 @@ export const metadata: Metadata = { robots: PRIVATE_ROBOTS };
 export default async function AdminLayout({
   children,
 }: LayoutProps<"/[locale]">) {
-  await requireReviewer();
+  const session = await requireReviewer();
+  const locale = toLocale(await localeParam());
 
-  return <div className="flex flex-1 flex-col">{children}</div>;
+  return (
+    <div className="flex flex-1 flex-col">
+      <AppHeader session={session} locale={locale} />
+      {children}
+    </div>
+  );
 }

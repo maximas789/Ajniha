@@ -310,3 +310,50 @@ describe("findAlternativeSlots", () => {
     expect(found).toEqual([]);
   });
 });
+
+describe("night slots", () => {
+  /** Riyadh. Sunrise on 2026-12-27 is after 06:30, so 06:00 starts in the dark. */
+  const WINTER = "2026-12-27";
+  const riyadh = {
+    minLat: 24.6,
+    maxLat: 24.8,
+    minLng: 46.6,
+    maxLng: 46.8,
+  };
+  const grade = (overrides: Partial<SlotZone>, ymd = WINTER) => {
+    const subject = zone({ slotDurationMinutes: 120, bbox: riyadh, ...overrides });
+    return slotStates({
+      zone: subject,
+      slots: deriveSlots(subject, SEEDED, ymd),
+      now: riyadhInstant(ymd, -24 * 60),
+    }).map((slot) => slot.state);
+  };
+
+  it("does not offer a slot that starts before a winter sunrise", () => {
+    expect(grade({ nightAllowed: false })[0]).toBe("night");
+    expect(grade({ nightAllowed: false })[1]).toBe("available");
+  });
+
+  it("offers the same slot in June, when the sun is up", () => {
+    expect(grade({ nightAllowed: false }, "2026-06-21")[0]).toBe("available");
+  });
+
+  it("offers it all year where night flying is permitted", () => {
+    expect(grade({ nightAllowed: true })[0]).toBe("available");
+  });
+
+  it("never suggests a night slot as an alternative", () => {
+    const [first] = findAlternativeSlots({
+      zone: zone({
+        slotDurationMinutes: 120,
+        nightAllowed: false,
+        bbox: riyadh,
+      }),
+      hours: SEEDED,
+      fromYmd: WINTER,
+      now: riyadhInstant(WINTER, 0),
+      count: 1,
+    });
+    expect(first.slotStart).toBe(riyadhInstant(WINTER, 8 * 60).toISOString());
+  });
+});

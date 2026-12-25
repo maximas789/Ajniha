@@ -30,7 +30,7 @@ export function PilotHistoryPanel({
   const noShowFlagged = history.noShows >= NO_SHOW_LIMIT;
 
   return (
-    <div className="flex flex-col gap-4 rounded-lg border p-4">
+    <div className="flex flex-col gap-4 bg-card rounded-xl border p-4">
       <h2 className="font-medium">{t("historyTitle")}</h2>
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">

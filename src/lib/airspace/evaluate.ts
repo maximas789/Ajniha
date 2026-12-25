@@ -1,5 +1,5 @@
 import { findAlternativeSlots, isOnGrid } from "@/lib/booking/slots";
-import type { Position } from "@/lib/geo";
+import { bboxCentre } from "@/lib/geo/bbox";
 import {
   areaIntersectsGeometry,
   areaWithinGeometry,
@@ -384,7 +384,7 @@ function timeReasons(
   }
 
   if (!zone.nightAllowed) {
-    const [lng, lat] = zoneCentre(zone);
+    const [lng, lat] = bboxCentre(zone.bbox);
     if (isNightWindow(start, end, lat, lng)) {
       const { sunrise, sunset } = sunTimes(riyadhYmd(start), lat, lng);
       reasons.push({
@@ -492,13 +492,6 @@ function withNextOpenFix(reasons: Reason[], nextOpenAt: string | null): Reason[]
 }
 
 // --- Assembly -------------------------------------------------------------
-
-function zoneCentre(zone: ZoneRule): Position {
-  return [
-    (zone.bbox.minLng + zone.bbox.maxLng) / 2,
-    (zone.bbox.minLat + zone.bbox.maxLat) / 2,
-  ];
-}
 
 function zoneReason(code: ReasonCode, zone: ZoneRule): Reason {
   return {

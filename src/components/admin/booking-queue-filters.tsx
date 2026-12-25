@@ -39,7 +39,7 @@ export function BookingQueueFilters({
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-lg border p-4"
+      className="flex flex-col gap-3 bg-card rounded-xl border p-4"
       role="search"
       aria-label={t("filtersLabel")}
     >

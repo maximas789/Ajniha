@@ -64,7 +64,7 @@ export function DiffView({
           the whole screen scroll sideways — which under RTL is the failure
           that is hardest to notice and hardest to undo (thread 62).
         */
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-sm">
             <caption className="sr-only">{t("diffTitle")}</caption>
             <thead>

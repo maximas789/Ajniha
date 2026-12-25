@@ -377,6 +377,42 @@ Newest at the top.
 
 ---
 
+### Session 53 — Product-wide redesign, and the booking bugs it uncovered
+
+**Date:** 2026-12-25
+**Status:** ⚠️ done with deviations; on a branch, not merged
+
+**Built:**
+- One signed-in shell (`components/layout/app-header.tsx`, `app-nav.tsx`): top bar on desktop, tab bar on phones, a Review entry for staff only. The per-page language and sign-out buttons in the admin headers are gone; the shell has them.
+- New colour tokens, logo and `icon.svg`, landing page, split auth pages, dashboard, zone cards, and one `Stepper` for the profile, drone and booking wizards. No schema, migration, dependency or server-action change.
+
+**Fixed:**
+- `DateSelect` drew days 1–9 as blank after choosing them. Parsing now lives in `src/lib/form/date-parts.ts`.
+- The slot picker offered slots the engine then refused as night flying. `SlotState` gained `"night"`, computed from the same sun times as `evaluate.ts`.
+- The booking wizard opened on today even when today had no slots left, with the day picker on the previous step. It opens on the first usable day, and the day strip sits beside the slots.
+- A pilot with an unverified identity or no approved drone was told only after all six steps. `/bookings/new` says it first.
+- Sideways scrolling on phones on the admin, analytics and settings pages.
+- Altitudes sat inside `dir="ltr"`, which reorders Arabic units.
+
+**Deviated from spec:**
+- `evaluate.test.ts` "moves to the next day" expected a 06:00 alternative on a March day whose sunrise is after 06:00: a slot the engine itself refuses. The expectation is now 07:00.
+
+**Verified, on a production serve:** see `docs/VERIFICATION.md`, "Session 53".
+
+**Previews failed on every public page, and that predates this branch.** The secrets are Production-only, so Better Auth threw "You are using the default secret" on a preview (digest `1923974184`, reproduced exactly on this branch and on `main` by starting without the secret). `auth.ts` now makes a random secret when `VERCEL_ENV` is `preview`; Production without one still refuses. `/rid/[code]` still answers 500 on a preview, because `RATE_LIMIT_PEPPER` is missing there too.
+
+**Not verified:**
+- The basemap: `tiles.openfreemap.org` is blocked in the cloud sandbox, so only the plain-background fallback, with zones and point checks, was seen.
+- Real email, Vercel Blob and an Inngest run. The QR was rendered by calling `storeQrForRemoteId` directly.
+- New Arabic strings have not been read by a native reader.
+
+**Next session should know:**
+- Truncating `user` with cascade also empties `zone`. Reseed afterwards.
+- `verify:scan-page` deliberately trips the `/api/rid` rate limit, so `verify:routes` run at the same time fails with a 429. Run them one after the other.
+- The landing page says registration *requires* a serial number; `/remote-id` describes GACA's documents with more nuance. Unchanged, and worth settling before the pitch.
+
+---
+
 ### Session 52 — Renamed to Ajniha: folder, GitHub, Vercel and the address
 
 **Date:** 2026-12-25

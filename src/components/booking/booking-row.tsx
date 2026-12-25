@@ -43,10 +43,10 @@ export async function BookingRow({
     <li>
       <Link
         href={`/bookings/${booking.id}`}
-        className="hover:border-ring flex flex-col gap-2 rounded-lg border p-4 transition-colors"
+        className="bg-card hover:border-ring flex flex-col gap-2 rounded-xl border p-4 transition-colors"
       >
         <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <span className="font-medium">{zoneName}</span>
+          <span className="font-semibold">{zoneName}</span>
           <BookingStatusBadge status={booking.status} />
         </span>
 

@@ -118,7 +118,7 @@ export function SlotPreview({
   const nightCount = marked.filter((slot) => slot.night).length;
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border p-4">
+    <div className="flex flex-col gap-3 bg-card rounded-xl border p-4">
       <div className="flex flex-col gap-1">
         <h3 className="font-medium">{t("previewHeading")}</h3>
         <p className="text-muted-foreground text-sm">{t("previewIntro")}</p>
@@ -132,7 +132,7 @@ export function SlotPreview({
       <div
         role="group"
         aria-label={t("previewHeading")}
-        className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2"
+        className="-mx-1 flex gap-2 relative overflow-x-auto px-1 pb-2"
       >
         {days.map((ymd) => {
           const noon = riyadhInstant(ymd, 12 * 60);

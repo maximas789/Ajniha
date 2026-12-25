@@ -51,7 +51,7 @@ export function DeclaredModules({
   const active = declarations.filter((row) => row.supersededAt === null);
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg border p-4">
+    <section className="flex flex-col gap-3 bg-card rounded-xl border p-4">
       <h2 className="text-base font-medium">{t("modulesTitle")}</h2>
 
       {/**

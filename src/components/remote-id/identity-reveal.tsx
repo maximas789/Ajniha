@@ -78,7 +78,7 @@ export function IdentityReveal({
 
   if (revealed) {
     return (
-      <div className="border-border flex flex-col gap-2 rounded-lg border p-4">
+      <div className="border-border flex flex-col gap-2 bg-card rounded-xl border p-4">
         <h2 className="font-medium">{t("revealResult")}</h2>
         <dl className="grid gap-1 text-sm">
           <Row label={t("ownerName")} value={revealed.ownerNameAr} />
@@ -97,7 +97,7 @@ export function IdentityReveal({
     <form
       action={submit}
       noValidate
-      className="border-border flex flex-col gap-3 rounded-lg border p-4"
+      className="border-border flex flex-col gap-3 bg-card rounded-xl border p-4"
     >
       <div>
         <h2 className="font-medium">{t("revealTitle")}</h2>

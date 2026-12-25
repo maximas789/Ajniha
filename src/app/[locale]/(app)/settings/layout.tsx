@@ -26,9 +26,9 @@ export default async function SettingsLayout({
   const t = await getTranslations("settings");
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-3xl font-semibold">{t("title")}</h1>
         <p className="text-muted-foreground text-sm">{t("intro")}</p>
       </header>
 
@@ -37,7 +37,7 @@ export default async function SettingsLayout({
        * default minimum is its content, so one wide child would push the whole
        * page sideways instead of scrolling inside its own box.
        */}
-      <div className="grid gap-6 md:grid-cols-[12rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[12rem_minmax(0,1fr)]">
         <SettingsSectionNav sections={sectionsFor(roleOf(session))} />
         <div className="flex min-w-0 flex-col gap-6">{children}</div>
       </div>

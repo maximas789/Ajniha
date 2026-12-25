@@ -110,7 +110,7 @@ export function ReportDialog({
     <form
       action={submit}
       noValidate
-      className="border-border flex flex-col gap-3 rounded-lg border p-4"
+      className="border-border flex flex-col gap-3 bg-card rounded-xl border p-4"
     >
       <div>
         <h2 className="font-medium">{t("reportTitle")}</h2>

@@ -3,8 +3,6 @@ import { locale as localeParam } from "next/root-params";
 import { BookingQueueFilters } from "@/components/admin/booking-queue-filters";
 import { BookingQueueTable } from "@/components/admin/booking-queue-table";
 import { QueueTabs } from "@/components/admin/queue-tabs";
-import { SignOutButton } from "@/components/auth/sign-out-button";
-import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ProposalNotice } from "@/components/proposal-notice";
 import {
@@ -65,17 +63,13 @@ export default async function AdminBookingsPage({
   const rows = applyBookingFilters(queue, filters, now);
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{tReview("queueTitle")}</h1>
+          <h1 className="text-3xl font-semibold">{tReview("queueTitle")}</h1>
           <p className="text-muted-foreground text-sm">
             {tReview("queueBookingsIntro")}
           </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <LocaleSwitcher />
-          <SignOutButton />
         </div>
       </header>
 
