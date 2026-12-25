@@ -385,7 +385,7 @@ Newest at the top.
 
 **Fixed:**
 - The confirmation email linked to Better Auth's endpoint, which redirects to `/`: English readers landed on the Arabic front page and an expired link said nothing. It links to `/{locale}/verify-email`, which already had the messages.
-- The landing page said registration *requires* a serial number. It now says what `/remote-id` and GACA's Volume 18 support (thread 50, closed; `CLAUDE.md` too). **`docs/one-pager.html`, its PDF and `docs/DEMO-SCRIPT.md` were not checked against this**: they belong to the pitch, which comes last.
+- The landing page said registration *requires* a serial number. It now says what `/remote-id` and GACA's Volume 18 support (thread 50, closed; `CLAUDE.md` too). `docs/one-pager.html` and `docs/DEMO-SCRIPT.md` were read against this and already agree.
 - Two rejection templates asked for a document upload that does not exist (thread 76, closed).
 - `/en/bookings/[id]` showed a closure's reason in Arabic (thread 71, closed for closures and suspensions; an authority cancellation still has one language).
 - Accessibility: the masked ID sat outside a list, chart areas could not be scrolled from a keyboard, and destructive text missed the contrast ratio.
