@@ -380,7 +380,7 @@ Newest at the top.
 ### Session 52 — Renamed to Ajniha: folder, GitHub, Vercel and the address
 
 **Date:** 2026-12-25
-**Status:** 🟨 the address switch waits for a production redeploy, which Vercel gates behind the owner's two-factor code
+**Status:** 🟨 live on the new address; a real sign-in and re-rendered stickers are left to the owner
 
 - Local folder `Desktop\drone-2-demo` → `Desktop\Ajniha`; GitHub `drone-v2` → `Ajniha`; Vercel project `drone-v2` → `ajniha`. Older entries keep the old names.
 - **`ajniha.vercel.app` is somebody else's flight-booking site.** The owner chose `ajniha-app.vercel.app`; it is attached to production, and `APP_URL` and `BETTER_AUTH_URL` were set to it.
@@ -388,7 +388,10 @@ Newest at the top.
 - The one-pager, its PDF, the demo script and `verify:qr`'s example carry the new address.
 - **Verified:** `next dev` from the renamed folder answers 200 on `/ar`, `/ar/how-it-works` and `/en/zones` after `.next` was moved away and `pnpm install` re-run.
 
-**Not verified when this was written:** sign-in on the new address, the redirect from the old one, Inngest calling the new address, and re-rendered stickers.
+- **Verified in production after the redeploy:** canonical and `robots.txt` carry the new origin; a deliberately wrong sign-in from it answers 401 `INVALID_EMAIL_OR_PASSWORD`, not `INVALID_ORIGIN`; `drone-v2.vercel.app` answers 307 with the path kept, and two old sticker URLs land on 200.
+- **Inngest was re-registered** with `PUT /api/inngest` on the new address (`Successfully registered`), because its old callback URL now redirects.
+
+**Not verified:** a successful sign-in, a real Inngest run against the new address, and stickers re-rendered with the new `APP_URL` (needs the admin signed in).
 
 ---
 
