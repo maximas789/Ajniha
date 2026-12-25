@@ -399,6 +399,8 @@ Newest at the top.
 
 **Verified, on a production serve:** see `docs/VERIFICATION.md`, "Session 53".
 
+**Previews failed on every public page, and that predates this branch.** The secrets are Production-only, so Better Auth threw "You are using the default secret" on a preview (digest `1923974184`, reproduced exactly on this branch and on `main` by starting without the secret). `auth.ts` now makes a random secret when `VERCEL_ENV` is `preview`; Production without one still refuses. `/rid/[code]` still answers 500 on a preview, because `RATE_LIMIT_PEPPER` is missing there too.
+
 **Not verified:**
 - The basemap: `tiles.openfreemap.org` is blocked in the cloud sandbox, so only the plain-background fallback, with zones and point checks, was seen.
 - Real email, Vercel Blob and an Inngest run. The QR was rendered by calling `storeQrForRemoteId` directly.
