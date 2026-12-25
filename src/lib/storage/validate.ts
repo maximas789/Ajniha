@@ -59,17 +59,30 @@ export type KindRule = {
 
 const MB = 1024 * 1024;
 
+/**
+ * **One ceiling, and the host sets it.** A request body over 4.5 MB is refused
+ * by the platform before the route runs, so the 8 MB and 10 MB this table used
+ * to promise could never be kept once deployed: the pilot saw a network error
+ * on a file the page had just said was fine. 4 MB leaves room for the multipart
+ * envelope around the file.
+ *
+ * Photographs rarely meet it. The browser shrinks them first
+ * (`src/lib/storage/prepare-image.ts`), so this binds documents and direct
+ * callers.
+ */
+const MAX_UPLOAD_BYTES = 4 * MB;
+
 export const KIND_RULES: Record<UploadKind, KindRule> = {
-  overall: { accepts: IMAGE_TYPES, maxBytes: 8 * MB },
-  serial_plate: { accepts: IMAGE_TYPES, maxBytes: 8 * MB },
-  remote_id_module: { accepts: IMAGE_TYPES, maxBytes: 8 * MB },
-  payload: { accepts: IMAGE_TYPES, maxBytes: 8 * MB },
+  overall: { accepts: IMAGE_TYPES, maxBytes: MAX_UPLOAD_BYTES },
+  serial_plate: { accepts: IMAGE_TYPES, maxBytes: MAX_UPLOAD_BYTES },
+  remote_id_module: { accepts: IMAGE_TYPES, maxBytes: MAX_UPLOAD_BYTES },
+  payload: { accepts: IMAGE_TYPES, maxBytes: MAX_UPLOAD_BYTES },
   /**
    * **PDF only.** A Declaration of Compliance is a document, and accepting a
    * photograph of one would put a reviewer in front of something they cannot
    * check the text of.
    */
-  declaration_doc: { accepts: ["application/pdf"], maxBytes: 10 * MB },
+  declaration_doc: { accepts: ["application/pdf"], maxBytes: MAX_UPLOAD_BYTES },
 };
 
 export const EXTENSIONS: Record<SniffedType, string> = {

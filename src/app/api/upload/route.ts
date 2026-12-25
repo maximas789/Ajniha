@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   /**
    * Read once, into memory, and judge the bytes we hold. Streaming to storage
    * first and checking afterwards would mean a rejected file had already been
-   * written — and the 8 MB ceiling is what keeps buffering honest.
+   * written — and the 4 MB ceiling is what keeps buffering honest.
    */
   const buffer = Buffer.from(await file.arrayBuffer());
   const verdict = validateUpload(kind, buffer);

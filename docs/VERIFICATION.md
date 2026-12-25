@@ -15,6 +15,22 @@ unrelated app on this machine (BUILD-LOG thread 3), and `.env` sets both
 
 ---
 
+## Session 55 — photo uploads and sources — 2026-12-25
+
+Production serve on port 3001, local storage driver.
+
+| Check | Result |
+|---|---|
+| `pnpm test`, `lint`, `typecheck`, `build` | 1130/1130, clean |
+| `verify:routes`, `two-accounts`, `no-keys`, `scan-page` | 126/126, 25/25, 12/12, 10/10 (one Remote ID) |
+| Sign-up to confirmed booking with a 9.4 MB photo, ar and en | booked in both |
+| The stored file | 1.3 MB, 1920 × 2560, upright, no EXIF and no GPS (the source had both) |
+| A HEIC file; a plain-text 413 from the host (simulated) | each shows its own message |
+| **Live site**, before this change: 36 public pages crawled signed out | all 200 |
+| **Live site**: `/ar/zones` after the MapLibre upgrade | street map, Arabic labels and zones draw; no console messages |
+
+The 4.5 MB limit is from Vercel's documentation, not measured on the live site.
+
 ## Session 54 — production readiness — 2026-12-25
 
 | Check | Result |

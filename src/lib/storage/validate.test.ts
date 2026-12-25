@@ -106,7 +106,7 @@ describe("validateUpload", () => {
       // sends them off fixing the wrong thing.
       expect(verdict.refusal.code).toBe("upload_too_large");
       if (verdict.refusal.code === "upload_too_large") {
-        expect(verdict.refusal.maxBytes).toBe(8 * 1024 * 1024);
+        expect(verdict.refusal.maxBytes).toBe(4 * 1024 * 1024);
       }
     }
   });
@@ -125,15 +125,17 @@ describe("validateUpload", () => {
   });
 
   it("accepts a file exactly at the ceiling", () => {
-    const exact = new Uint8Array(8 * 1024 * 1024);
+    const exact = new Uint8Array(4 * 1024 * 1024);
     exact.set(JPEG);
     expect(validateUpload("overall", exact).ok).toBe(true);
   });
 
-  it("gives declarations the larger ceiling", () => {
-    expect(KIND_RULES.declaration_doc.maxBytes).toBeGreaterThan(
-      KIND_RULES.overall.maxBytes,
-    );
+  /** The host refuses a request body over 4.5 MB before the route sees it. */
+  it("promises nothing the host would refuse", () => {
+    const HOST_LIMIT = 4.5 * 1000 * 1000;
+    for (const kind of UPLOAD_KINDS) {
+      expect(KIND_RULES[kind].maxBytes, kind).toBeLessThan(HOST_LIMIT);
+    }
   });
 
   it("never accepts a type outside the kind's own list", () => {
