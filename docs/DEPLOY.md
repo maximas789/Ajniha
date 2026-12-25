@@ -1,7 +1,9 @@
 # Deploying Ajniha
 
-**Written from a pre-flight on 2026-09-01.** First executed 2026-09-03 —
-`drone-v2` is live at `https://drone-v2.vercel.app`. The results of that run
+**Written from a pre-flight on 2026-09-01.** First executed 2026-09-03,
+as `drone-v2`. The project was renamed to `ajniha` on 2026-12-25 and its address is
+`https://ajniha-app.vercel.app`; `drone-v2.vercel.app` stays attached because printed
+QR stickers encode it. The results of that run
 belong in [`VERIFICATION.md`](./VERIFICATION.md) and `BUILD-LOG.md` Session 48,
 not here; this file stays the reusable plan for the *next* deploy (a rollback,
 a second environment), not a record of the first one.

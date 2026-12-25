@@ -29,7 +29,7 @@ if (existsSync(".env")) process.loadEnvFile(".env");
  * holds**, which the disk mode cannot: on Vercel nothing is on disk, the PNGs
  * are in the Blob store, and that is what gets printed.
  *
- *   APP_URL=https://drone-v2.vercel.app pnpm verify:qr \
+ *   APP_URL=https://ajniha-app.vercel.app pnpm verify:qr \
  *     --blob https://<store-id>.public.blob.vercel-storage.com \
  *     AJN-XXXX-XXXX AJN-YYYY-YYYY
  *

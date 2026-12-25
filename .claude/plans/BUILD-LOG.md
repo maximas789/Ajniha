@@ -377,6 +377,21 @@ Newest at the top.
 
 ---
 
+### Session 52 — Renamed to Ajniha: folder, GitHub, Vercel and the address
+
+**Date:** 2026-12-25
+**Status:** 🟨 the address switch waits for a production redeploy, which Vercel gates behind the owner's two-factor code
+
+- Local folder `Desktop\drone-2-demo` → `Desktop\Ajniha`; GitHub `drone-v2` → `Ajniha`; Vercel project `drone-v2` → `ajniha`. Older entries keep the old names.
+- **`ajniha.vercel.app` is somebody else's flight-booking site.** The owner chose `ajniha-app.vercel.app`; it is attached to production, and `APP_URL` and `BETTER_AUTH_URL` were set to it.
+- `drone-v2.vercel.app` must stay attached: every sticker rendered so far encodes it.
+- The one-pager, its PDF, the demo script and `verify:qr`'s example carry the new address.
+- **Verified:** `next dev` from the renamed folder answers 200 on `/ar`, `/ar/how-it-works` and `/en/zones` after `.next` was moved away and `pnpm install` re-run.
+
+**Not verified when this was written:** sign-in on the new address, the redirect from the old one, Inngest calling the new address, and re-rendered stickers.
+
+---
+
 ### Session 51b — Browser pass over the live site, signed in as admin
 
 **Date:** 2026-11-13
