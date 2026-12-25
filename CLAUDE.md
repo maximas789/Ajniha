@@ -121,7 +121,8 @@ notifications, zone lifecycle…). Read them before writing a new one.
 
 ## Traps that have already cost time
 
-- **`drone-2-demo` sits inside the `C:\Users\alsha` home git repo.** It needs its own `git init`, or commits land in a personal notes vault. Verify with `git rev-parse --show-toplevel`.
+- **The local folder `Desktop\Ajniha` (called `drone-2-demo` until 2026-12-25) sits inside the `C:\Users\alsha` home git repo.** It needs its own `git init`, or commits land in a personal notes vault. Verify with `git rev-parse --show-toplevel`.
+- **After renaming or moving the project folder, move `.next` away and re-run `pnpm install`.** Both hold absolute junctions to the old path on Windows. `next dev` does not say so: it hangs on the first compile and grew to 9.7 GB. The local `.env` also carries `COMPOSE_PROJECT_NAME=drone-2-demo`, because Compose names the database volume after the folder; without it Docker starts an empty database.
 - **The first account created becomes admin.** Never create a probe account before the user signs up — deleting it later locks them out of their own system page.
 - **`BETTER_AUTH_URL` must match the origin the app is served from.** Anything else and every auth POST — sign-in included — is refused with `INVALID_ORIGIN`. Same class of trap as `APP_URL` below, and just as silent.
 - **A `next dev` 404 embeds a stack trace naming the guard; `next start` does not.** Route-protection checks are only meaningful against a production serve.

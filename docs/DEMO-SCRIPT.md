@@ -94,7 +94,7 @@ Times are targets. Read at a calm pace; it is fine if a segment runs 5 seconds l
 | **العربية** | «ويستطيع الطيّار حجز منطقة وموعد. والمناطق الظاهرة هنا مؤلَّفة للعرض، وليست مجالاً جوياً رسمياً. أجنحة مقترح مستقل، وليست نظاماً معتمداً من الهيئة العامة للطيران المدني.» |
 | **English** | "The pilot can also book an area and a time. The zones shown are authored for the demo, not official airspace. Ajniha is an independent proposal, not a system adopted by the General Authority of Civil Aviation." |
 
-**Last frame (3 seconds):** the address `drone-v2.vercel.app` on a plain background, or the landing page header.
+**Last frame (3 seconds):** the address `ajniha-app.vercel.app` on a plain background, or the landing page header.
 
 ---
 
