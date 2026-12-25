@@ -146,9 +146,9 @@ export function mayBeExempt(grams: number): boolean {
 /**
  * **The inversion this whole product is built on.**
  *
- * GACA requires a manufacturer serial number to register, which self-built and
- * FPV aircraft do not have — so their operators cannot legally register
- * anywhere. Ajniha requires a serial **only** for a commercial airframe, and
+ * A manufacturer serial number is what identifies a commercial aircraft.
+ * Self-built and FPV aircraft have none, so nothing ties them to an
+ * accountable person. Ajniha requires a serial **only** for a commercial airframe, and
  * replaces it with Remote ID everywhere else.
  *
  * `drone.serialNumber` is nullable and this function is why. Do not "fix"

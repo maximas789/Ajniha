@@ -16,9 +16,8 @@
  * therefore false forever, MapLibre never completes a render pass, and the
  * screen stays blank with a perfectly healthy basemap behind it. That was open
  * thread 53, and it cost a session. `setWorkerUrl` points at the copy made
- * here, which takes the bundler out of the path entirely. The worker imports
- * `./maplibre-gl-shared.mjs` relatively, so **both files travel together and
- * must stay in the same directory.**
+ * here, which takes the bundler out of the path entirely. The worker
+ * ships whole; the test beside `src/lib/maps/` fails if a release splits it.
  *
  * **2 — The Mapbox RTL text plugin.** MapLibre's worker fetches this with
  * `importScripts`, so it likewise has to be a real URL rather than a bundled
@@ -60,16 +59,6 @@ const assets: readonly { from: string; to: string }[] = [
   {
     from: join(modules, "maplibre-gl", "dist", "maplibre-gl-worker.mjs"),
     to: join(vendor, "maplibre", "maplibre-gl-worker.mjs"),
-  },
-  /**
-   * Not optional and not an optimisation: `maplibre-gl-worker.mjs` opens with
-   * `import … from "./maplibre-gl-shared.mjs"`. Vendoring the worker alone
-   * gives a module worker that fails to resolve its own dependency — the same
-   * silent hang, one directory further along.
-   */
-  {
-    from: join(modules, "maplibre-gl", "dist", "maplibre-gl-shared.mjs"),
-    to: join(vendor, "maplibre", "maplibre-gl-shared.mjs"),
   },
 ];
 

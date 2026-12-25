@@ -15,6 +15,19 @@ unrelated app on this machine (BUILD-LOG thread 3), and `.env` sets both
 
 ---
 
+## Session 54 — production readiness — 2026-12-25
+
+| Check | Result |
+|---|---|
+| `pnpm lint` · `pnpm typecheck` · `pnpm build` · `pnpm test` | clean · 1127/1127 |
+| `verify:routes` · `two-accounts` · `no-keys` · `scan-page` · `fresh-db` | 126/126 · 25/25 · 12/12 · 37/37 · every migration applied |
+| Browser journey, Arabic and English | sign-up to confirmed booking |
+| Sign-out, wrong password, forgotten password, new password, email link good and bad | all behave |
+| Click test: every visible button, on public, pilot and admin pages | no page error, no server error. The only console errors were the basemap host, blocked in the sandbox |
+| axe, WCAG 2.1 A and AA, on the same pages | nothing left |
+| Live site, before this session's changes: crawl of every public link | 35/35 answer |
+| Live site: `/ar/zones` in a real browser | the real basemap, Arabic labels and point checks work |
+
 ## Session 53 — after the redesign — 2026-12-25
 
 Run against `pnpm build && PORT=3001 pnpm start` on a local Postgres.

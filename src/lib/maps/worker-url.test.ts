@@ -1,13 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { MAP_WORKER_URL } from "./config";
 
 /**
- * The vendored MapLibre worker must match the installed package, and must be
- * able to find its own dependency.
+ * The vendored MapLibre worker must match the installed package, and must
+ * work on its own.
  *
  * **This is the guard on open thread 53.** `maplibre-gl.mjs` locates its worker
  * from `import.meta.url`; bundled, that resolves to a path under
@@ -18,7 +17,7 @@ import { MAP_WORKER_URL } from "./config";
  * Nothing else in the build can see that: `typecheck`, `lint` and `build` all
  * pass with a dead worker, and so does every test that does not open a browser.
  * These checks cover the part that *is* mechanically checkable — that the copy
- * exists, is current, and still carries the relative import it needs.
+ * exists, is current, and needs nothing that was left behind.
  *
  * Re-run `pnpm vendor:map` when the first one fails.
  */
@@ -39,20 +38,14 @@ describe("vendored MapLibre worker", () => {
   });
 
   /**
-   * The worker is a *module* worker whose first line is
-   * `import … from "./maplibre-gl-shared.mjs"`. Vendoring it without its
-   * neighbour produces exactly the same silent hang one directory further
-   * along, so the pair is asserted together rather than separately.
+   * The worker used to open with an import of `./maplibre-gl-shared.mjs`, and
+   * that neighbour had to be vendored with it. It now ships whole. If a later
+   * release splits it again, a lone copy cannot resolve its import and hangs
+   * just as silently, so this fails and `vendor-map-assets.mts` needs the file.
    */
-  it("ships beside the shared module it imports", () => {
+  it("needs no other file beside it", () => {
     const source = readFileSync(vendored, "utf8");
-    expect(source).toContain('from"./maplibre-gl-shared.mjs"');
-
-    const sibling = `${dirname(vendored)}/maplibre-gl-shared.mjs`;
-    expect(
-      sha256(sibling),
-      "public/vendor/maplibre is stale — run `pnpm vendor:map`",
-    ).toBe(sha256(`${root}node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs`));
+    expect(source).not.toMatch(/(?:from|import)\s*["'`(]+\.\//);
   });
 
   /**

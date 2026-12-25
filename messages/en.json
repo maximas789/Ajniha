@@ -59,7 +59,7 @@
   },
   "landing": {
     "heroTitle": "Your self-built drone deserves a legal registration",
-    "heroSubtitle": "Registration today requires a manufacturer serial number. Self-built and FPV aircraft don't have one, so they stay outside the system. Ajniha replaces the serial number with Remote ID.",
+    "heroSubtitle": "Self-built and FPV aircraft carry no manufacturer serial number, and no record ties them to an accountable person. Ajniha gives each one a Remote ID that can be checked in the field.",
     "ctaRegister": "Register your drone",
     "ctaExploreMap": "Explore the map",
     "gapTitle": "The gap we close",
@@ -72,16 +72,16 @@
     "eyebrow": "A proposed initiative",
     "beats": {
       "rule": {
-        "title": "Registration asks for a serial number",
-        "body": "Drone registration today rests on a manufacturer's serial number, treated as the airframe's permanent identity."
+        "title": "A serial number identifies a commercial aircraft",
+        "body": "A commercial aircraft leaves the factory with a number that identifies it. GACA's documents ask for that number in the Open Category if it is available."
       },
       "gap": {
         "title": "Some aircraft have none",
-        "body": "A self-built or FPV aircraft is assembled from parts. There is no manufacturer, no serial number, and no field that can honestly be filled in."
+        "body": "A self-built or FPV aircraft is assembled from parts. No factory stamps a number on it, and nothing on the frame identifies it."
       },
       "consequence": {
-        "title": "So there is nowhere to register, and nowhere to fly",
-        "body": "A pilot who cannot register cannot book, and has no sanctioned airspace. The aircraft does not disappear — it flies outside the system."
+        "title": "So there is nothing to look up",
+        "body": "When somebody sees it overhead, there is no way to tell who is responsible. The aircraft does not disappear — it flies outside the system."
       }
     },
     "cardIssuer": "Ajniha · Drone Register",
@@ -144,10 +144,10 @@
     "remoteIdCta": "How Remote ID works",
     "cardCodeShort": "Remote ID",
     "swap": {
-      "today": "Registration today",
+      "today": "With a serial number alone",
       "serialLabel": "Manufacturer serial number",
       "serialEmpty": "None: you built it yourself",
-      "todayResult": "The field stays empty, so registration stops here.",
+      "todayResult": "The field stays empty, so nothing identifies the aircraft.",
       "ajniha": "Registration with Ajniha",
       "ajnihaResult": "A code issued to the aircraft on approval, and fixed to its frame."
     }
@@ -1218,13 +1218,13 @@
     "templateLabels": {
       "photos_unclear": "Photos unclear",
       "specs_inconsistent": "Specifications inconsistent",
-      "identity_unreadable": "Identity document unreadable",
+      "identity_unreadable": "Document details unclear",
       "weight_mismatch": "Weight class mismatch"
     },
     "templates": {
       "photos_unclear": "The photographs attached do not show the aircraft clearly enough to check it against the declared specifications. Please attach clearer images of the whole aircraft and of the Remote ID module.",
       "specs_inconsistent": "The declared specifications do not match what the photographs show. Please review the weight, propulsion and camera fields and resubmit.",
-      "identity_unreadable": "The identity document attached is not legible. Please attach a clear image showing the whole document, uncropped and without glare.",
+      "identity_unreadable": "The identity document details entered are incomplete or unclear. Check the document type, number and date of birth in your profile, and correct them to match your document.",
       "weight_mismatch": "The declared weight class does not match the aircraft in the photographs. Please reweigh the aircraft ready to fly and correct the value."
     },
     "cancel": "Cancel",
@@ -1407,13 +1407,13 @@
     "identityAlreadyVerified": "This identity has been verified. It cannot be verified again from this page.",
     "identityRejectedOn": "Identity refused {at}",
     "identityTemplateLabels": {
-      "document_unreadable": "Document unreadable",
+      "document_unreadable": "Document details unclear",
       "name_mismatch": "Name does not match",
       "document_expired": "Document expired",
       "details_mismatch": "Details do not match"
     },
     "identityTemplates": {
-      "document_unreadable": "The image of the identity document is not legible. Please attach a clear image of the whole document, uncropped and without glare.",
+      "document_unreadable": "The identity document details entered are incomplete or unclear. Check the document type, number and date of birth in your profile, and correct them to match your document.",
       "name_mismatch": "The name entered does not match the name on the identity document. Please correct it to read exactly as the document does.",
       "document_expired": "The identity document attached has expired. Please renew it and enter the new details.",
       "details_mismatch": "The profile details do not match the identity document. Please check the date of birth, document type and number, and save again."

@@ -32,7 +32,9 @@ export function MaskedId({
   if (!masked) return null;
 
   return (
-    <div className="flex flex-col gap-1">
+    // A list of its own: every caller places this beside a reveal button, and a
+    // `dt` with a button for a neighbour belongs to no list a reader can follow.
+    <dl className="flex flex-col gap-1">
       <dt className="text-muted-foreground text-xs">{t("maskedIdLabel")}</dt>
       <dd className="flex flex-wrap items-baseline gap-2">
         <span dir="ltr" className="font-mono text-sm">
@@ -44,7 +46,7 @@ export function MaskedId({
           </span>
         ) : null}
       </dd>
-      <p className="text-muted-foreground text-xs">{t("maskedIdHint")}</p>
-    </div>
+      <dd className="text-muted-foreground text-xs">{t("maskedIdHint")}</dd>
+    </dl>
   );
 }

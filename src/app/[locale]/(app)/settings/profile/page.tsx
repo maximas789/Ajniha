@@ -84,8 +84,9 @@ export default async function ProfileSettingsPage() {
               {profile.fullNameEn}
             </dd>
           </div>
+        </dl>
 
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
             <MaskedId
               number={profile.idDocumentNumber}
               documentType={profile.idDocumentType}
@@ -97,8 +98,9 @@ export default async function ProfileSettingsPage() {
              * one, which is the property `MaskedId` is written around.
              */}
             <RevealOwnId locale={locale} />
-          </div>
+        </div>
 
+        <dl className="flex flex-col gap-4">
           {profile.dateOfBirth ? (
             <div className="flex flex-col gap-1">
               <dt className="text-muted-foreground text-xs">

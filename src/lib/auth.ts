@@ -10,6 +10,7 @@ import { sql } from "drizzle-orm";
 // comment in `src/lib/db/index.ts`, and the ESLint rule that enforces it.
 import { db } from "@/lib/db/client";
 import { toLocale } from "@/lib/locale";
+import { localeUrl } from "@/lib/url";
 
 /**
  * Better Auth's own `User` type does not carry the additional fields declared
@@ -191,7 +192,17 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
 
-    sendVerificationEmail: async ({ user, url }) => {
+    /**
+     * **Our page, not Better Auth's endpoint.** The `url` it offers verifies
+     * and then redirects to `/`: an English reader landed on the Arabic front
+     * page, and an expired link landed there too with nothing said. The page
+     * takes the same token, in the reader's language, and says what happened.
+     */
+    sendVerificationEmail: async ({ user, token }) => {
+      const url = localeUrl(
+        `/verify-email?token=${encodeURIComponent(token)}`,
+        recipientLocale(user),
+      );
       deliverAfterResponse(({ sendEmail }) =>
         sendEmail({
           to: user.email,

@@ -36,7 +36,7 @@ export const RTL_PLUGIN_URL = "/vendor/mapbox-gl-rtl-text.js";
  * stays blank even though the basemap loaded perfectly. That was open thread 53.
  *
  * Passing this to `setWorkerUrl` removes the bundler from the path. The
- * directory matters: the worker `import`s `./maplibre-gl-shared.mjs` beside it.
+ * worker ships whole, so this one file is all it needs.
  */
 export const MAP_WORKER_URL = "/vendor/maplibre/maplibre-gl-worker.mjs";
 
