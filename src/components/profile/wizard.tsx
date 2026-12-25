@@ -15,6 +15,7 @@ import {
   validateIdentity,
 } from "@/lib/validation/profile";
 import { FormProblem } from "@/components/form/field";
+import { Stepper } from "@/components/form/stepper";
 import { StepContact, type CityOption } from "./step-contact";
 import { StepIdentity, type IdentityValues } from "./step-identity";
 import { StepName } from "./step-name";
@@ -256,18 +257,21 @@ export function ProfileWizard({
         if (step === 2) return saveIdentity();
         return saveContact();
       }}
-      className="flex flex-col gap-6"
+      className="bg-card flex flex-col gap-8 rounded-2xl border p-5 sm:p-8"
     >
+      <Stepper
+        /* Both numbers are pre-formatted. A bare `{step}` handed to ICU renders
+           Arabic-Indic digits under `ar` — open thread 22. */
+        label={t("stepOf", {
+          step: formatNumber(step, locale),
+          total: formatNumber(TOTAL_STEPS, locale),
+        })}
+        steps={[t("stepName"), t("stepIdentity"), t("stepContact")]}
+        current={step}
+      />
+
       <div className="flex flex-col gap-1">
-        <p className="text-muted-foreground text-xs">
-          {/* Both numbers are pre-formatted. A bare `{step}` handed to ICU
-              renders `١` under `ar` — open thread 22. */}
-          {t("stepOf", {
-            step: formatNumber(step, locale),
-            total: formatNumber(TOTAL_STEPS, locale),
-          })}
-        </p>
-        <h2 className="text-lg font-medium">{heading}</h2>
+        <h2 className="text-xl font-semibold">{heading}</h2>
         <p className="text-muted-foreground text-sm">{help}</p>
       </div>
 
@@ -309,7 +313,7 @@ export function ProfileWizard({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 border-t pt-6">
         {canGoBack ? (
           <Button
             type="button"

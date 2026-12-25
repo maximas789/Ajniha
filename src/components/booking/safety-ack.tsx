@@ -52,7 +52,7 @@ export function SafetyAck({
       <ul className="flex flex-col gap-2 text-sm">
         <li className="flex flex-wrap justify-between gap-x-4 border-s-2 ps-3">
           <span className="text-muted-foreground">{t("ruleCeiling")}</span>
-          <span dir="ltr">
+          <span>
             {ceilingAglM === null
               ? t("ruleCeilingNone")
               : formatAltitude(ceilingAglM, locale)}

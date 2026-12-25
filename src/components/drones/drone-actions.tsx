@@ -165,7 +165,7 @@ export function DeleteDroneButton({
        * confirmation squeezed in beside two ordinary buttons, at whatever width
        * is left over. Found by pressing Delete and looking at it.
        */
-      className="border-destructive flex w-full flex-col gap-3 rounded-lg border p-4"
+      className="border-destructive flex w-full flex-col gap-3 bg-card rounded-xl border p-4"
     >
       <p className="text-sm">{t("deleteConfirm", { nickname })}</p>
       <p className="text-muted-foreground text-xs">{t("deleteIrreversible")}</p>

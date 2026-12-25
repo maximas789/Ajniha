@@ -76,9 +76,9 @@ export default async function BookingDetailPage({
   const canCancel = live && now < cancelCutoff.getTime();
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">
+        <h1 className="text-3xl font-semibold">
           {zone ? (locale === "ar" ? zone.nameAr : zone.nameEn) : t("title")}
         </h1>
         <p className="text-muted-foreground">
@@ -115,13 +115,13 @@ export default async function BookingDetailPage({
        * what to change.
        */}
       {row.rejectionReason ? (
-        <section className="border-destructive flex flex-col gap-2 rounded-lg border border-s-4 p-4">
+        <section className="border-destructive flex flex-col gap-2 bg-card rounded-xl border border-s-4 p-4">
           <h2 className="font-medium">{t("rejectedTitle")}</h2>
           <p className="text-sm whitespace-pre-wrap">{row.rejectionReason}</p>
         </section>
       ) : null}
       {row.cancellationReason ? (
-        <section className="flex flex-col gap-2 rounded-lg border border-s-4 p-4">
+        <section className="flex flex-col gap-2 bg-card rounded-xl border border-s-4 p-4">
           <h2 className="font-medium">{t("cancelledTitle")}</h2>
           <p className="text-sm whitespace-pre-wrap">{row.cancellationReason}</p>
         </section>
@@ -131,7 +131,7 @@ export default async function BookingDetailPage({
         <h2 className="text-lg font-medium">{t("details")}</h2>
         <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
           <Row label={tBooking("plannedAltitude")}>
-            <span dir="ltr">
+            <span>
               {row.plannedAltitudeM === null
                 ? "—"
                 : formatAltitude(row.plannedAltitudeM, locale)}
@@ -190,7 +190,7 @@ export default async function BookingDetailPage({
       {zone ? (
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-medium">{t("whereTitle")}</h2>
-          <ZoneDrawing zones={[zone]} />
+          <ZoneDrawing zones={[zone]} locale={locale} />
         </section>
       ) : null}
     </main>

@@ -50,7 +50,7 @@ export function AirspaceRecheck({
       says what it does not know and warns that approval will refuse.
     */
     return (
-      <section className="border-destructive flex flex-col gap-2 rounded-lg border border-s-4 p-5">
+      <section className="border-destructive flex flex-col gap-2 bg-card rounded-xl border border-s-4 p-5">
         <h2 className="text-lg font-medium">{t("airspaceHeading")}</h2>
         <p className="text-sm">{t("airspaceNoZone")}</p>
       </section>

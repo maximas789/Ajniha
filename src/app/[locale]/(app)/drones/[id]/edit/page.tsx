@@ -40,7 +40,7 @@ export default async function EditDronePage({
   if (!isDroneEditable(drone.status)) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <div>
         <Link
           href={`/drones/${drone.id}`}
@@ -51,7 +51,7 @@ export default async function EditDronePage({
       </div>
 
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{t("editTitle")}</h1>
+        <h1 className="text-3xl font-semibold">{t("editTitle")}</h1>
         <p className="text-muted-foreground text-sm">
           {drone.status === "rejected" ? t("editIntroRejected") : t("editIntro")}
         </p>

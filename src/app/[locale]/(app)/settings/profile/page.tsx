@@ -69,7 +69,7 @@ export default async function ProfileSettingsPage() {
         locale={locale}
       />
 
-      <section className="flex flex-col gap-4 rounded-lg border p-4">
+      <section className="flex flex-col gap-4 bg-card rounded-xl border p-4">
         <h2 className="text-sm font-medium">{t("personalInfo")}</h2>
         <dl className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">

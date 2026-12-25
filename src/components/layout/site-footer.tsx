@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Logo } from "@/components/brand/logo";
 import { Link } from "@/i18n/navigation";
 
 /**
@@ -25,36 +26,47 @@ export async function SiteFooter() {
    * output depend on when it was rendered — which is untestable by definition.
    * F30 revisits this if it ever matters.
    */
+  const tNav = await getTranslations("nav");
+
+  const links = [
+    { href: "/zones", label: tNav("map") },
+    { href: "/how-it-works", label: tNav("howItWorks") },
+    { href: "/remote-id", label: t("cardCodeShort") },
+    { href: "/docs", label: tDocs("title") },
+    { href: "/privacy", label: tLegal("privacy") },
+    { href: "/terms", label: tLegal("terms") },
+  ];
+
   return (
-    <footer className="mt-16 border-t">
-      <div className="text-muted-foreground mx-auto flex w-full max-w-6xl flex-col gap-2 p-4 text-sm">
-        {/**
-         * Three members now, so the `<ul>` becomes a real row: `flex-wrap` and
-         * `gap-x-4`, never a `·` separator typed between the items. A
-         * hand-typed separator is read aloud by a screen reader and lands on
-         * the wrong side of the line under RTL, where `gap` is direction-aware
-         * for free.
-         */}
-        <nav aria-label={tCommon("footerNavLabel")}>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            {[
-              { href: "/docs", label: tDocs("title") },
-              { href: "/privacy", label: tLegal("privacy") },
-              { href: "/terms", label: tLegal("terms") },
-            ].map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="hover:text-foreground underline underline-offset-4"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <p>{t("footerLine")}</p>
-        <p>{tCommon("proposalNotice")}</p>
+    <footer className="bg-card border-t">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <Logo latin={t("wordmarkLatin")} />
+          {/**
+           * `gap`, never a `·` typed between the items: a hand-typed separator
+           * is read aloud by a screen reader and lands on the wrong side of the
+           * line under RTL.
+           */}
+          <nav aria-label={tCommon("footerNavLabel")}>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="text-muted-foreground flex flex-col gap-1 border-t pt-6 text-sm">
+          <p>{t("footerLine")}</p>
+          <p>{tCommon("proposalNotice")}</p>
+        </div>
       </div>
     </footer>
   );

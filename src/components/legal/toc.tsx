@@ -44,7 +44,7 @@ export async function LegalToc({
 
   return (
     <>
-      <details className="rounded-lg border p-4 md:hidden">
+      <details className="bg-card rounded-xl border p-4 md:hidden">
         <summary className="cursor-pointer text-sm font-medium">
           {t("tocLabel")}
         </summary>

@@ -65,7 +65,7 @@ export function StepReview({
 
   return (
     <div className="flex flex-col gap-4">
-      <dl className="flex flex-col gap-3 rounded-lg border p-4">
+      <dl className="flex flex-col gap-3 bg-card rounded-xl border p-4">
         {rows.map(([label, value]) => (
           <div key={label} className="flex flex-wrap justify-between gap-2">
             <dt className="text-muted-foreground text-xs">{label}</dt>

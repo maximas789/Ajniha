@@ -38,7 +38,7 @@ export function DateStrip({
       aria-label={t("dayStripLabel")}
       // `overflow-x-auto` with the scrollbar left visible: a strip that can
       // scroll and does not say so is a strip whose later days nobody finds.
-      className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2"
+      className="-mx-1 flex gap-2 relative overflow-x-auto px-1 pb-2"
     >
       {days.map((ymd, index) => {
         const noon = riyadhInstant(ymd, 12 * 60);
@@ -50,13 +50,13 @@ export function DateStrip({
             aria-pressed={isSelected}
             onClick={() => onSelect(ymd)}
             className={[
-              "flex min-w-16 shrink-0 flex-col items-center gap-0.5 rounded-lg border px-3 py-2 transition-colors",
+              "flex min-w-16 shrink-0 flex-col items-center gap-0.5 rounded-xl border px-3 py-2.5 transition-colors",
               isSelected
-                ? "border-primary ring-3 ring-ring/40"
-                : "hover:border-ring cursor-pointer",
+                ? "border-primary bg-primary text-primary-foreground"
+                : "bg-card hover:border-ring cursor-pointer",
             ].join(" ")}
           >
-            <span className="text-muted-foreground text-xs">
+            <span className={isSelected ? "text-xs" : "text-muted-foreground text-xs"}>
               {index === 0
                 ? t("today")
                 : formatWeekday(riyadhWeekday(noon), locale)}

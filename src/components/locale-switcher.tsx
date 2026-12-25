@@ -4,12 +4,16 @@ import { useParams } from "next/navigation";
 import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { LOCALE_LABELS, LOCALES, toLocale, type Locale } from "@/lib/locale";
+import { LOCALE_LABELS, toLocale, type Locale } from "@/lib/locale";
 
 /**
  * Switches language **in place**: the pathname and the query string both
  * survive, so a pilot comparing a refusal reason in the other language lands
  * back on the same refusal, not on the home page.
+ *
+ * One button naming the *other* language, not a pair: with two languages the
+ * second button only ever said where you already are, and it cost the header
+ * the width a phone does not have.
  *
  * `usePathname` here is next-intl's, which returns the path *without* the
  * locale prefix — that's what makes the swap a one-liner.
@@ -33,25 +37,21 @@ export function LocaleSwitcher() {
     });
   }
 
+  const next: Locale = active === "ar" ? "en" : "ar";
+
   return (
-    <div className="flex items-center gap-1" role="group">
-      {LOCALES.map((locale) => (
-        <Button
-          key={locale}
-          type="button"
-          size="sm"
-          variant={locale === active ? "secondary" : "ghost"}
-          aria-current={locale === active ? "true" : undefined}
-          disabled={isPending}
-          onClick={() => switchTo(locale)}
-          // The label is always in the target language — a reader who cannot
-          // read the current one still recognises their own.
-          lang={locale}
-          dir={locale === "ar" ? "rtl" : "ltr"}
-        >
-          {LOCALE_LABELS[locale]}
-        </Button>
-      ))}
-    </div>
+    <Button
+      type="button"
+      variant="ghost"
+      className="px-3"
+      disabled={isPending}
+      onClick={() => switchTo(next)}
+      // The label is always in the target language — a reader who cannot read
+      // the current one still recognises their own.
+      lang={next}
+      dir={next === "ar" ? "rtl" : "ltr"}
+    >
+      {LOCALE_LABELS[next]}
+    </Button>
   );
 }

@@ -413,7 +413,7 @@ export function ZoneForm({
           </Field>
         </div>
 
-        <fieldset className="flex flex-col gap-2 rounded-lg border p-4">
+        <fieldset className="flex flex-col gap-2 bg-card rounded-xl border p-4">
           <legend className="px-1 text-sm font-medium">
             {t("permittedBuildTypes")}
           </legend>
@@ -492,7 +492,7 @@ export function ZoneForm({
       </section>
 
       {reasons.length > 0 ? (
-        <div className="border-destructive flex flex-col gap-1 rounded-lg border border-s-4 p-4 text-sm">
+        <div className="border-destructive flex flex-col gap-1 bg-card rounded-xl border border-s-4 p-4 text-sm">
           {reasons.map((reason, index) => (
             <p key={`${reason.code}-${index}`}>{messageFor(reason)}</p>
           ))}
@@ -512,7 +512,7 @@ export function ZoneForm({
         browser.
       */}
       {impact ? (
-        <div className="border-destructive flex flex-col gap-3 rounded-lg border border-s-4 p-4">
+        <div className="border-destructive flex flex-col gap-3 bg-card rounded-xl border border-s-4 p-4">
           <h3 className="font-medium">{t("geometryImpactHeading")}</h3>
           <p className="text-sm">{t("geometryImpactIntro")}</p>
           <p className="text-muted-foreground text-sm">

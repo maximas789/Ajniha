@@ -17,9 +17,12 @@ import { SiteHeader } from "@/components/layout/site-header";
  */
 export function PublicPage({
   signedIn,
+  wide = false,
   children,
 }: {
   signedIn: boolean;
+  /** For a page that is a map and cards rather than prose. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -36,7 +39,11 @@ export function PublicPage({
        * one the eye follows down the page.
        */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
-        <div className="flex max-w-3xl flex-col gap-10">{children}</div>
+        <div
+          className={
+            wide ? "flex flex-col gap-14" : "mx-auto flex max-w-3xl flex-col gap-12"
+          }
+        >{children}</div>
       </main>
 
       <SiteFooter />

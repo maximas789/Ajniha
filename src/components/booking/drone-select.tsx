@@ -55,11 +55,11 @@ export function DroneSelect({
           <li key={drone.id}>
             <label
               className={[
-                "flex items-start gap-3 rounded-lg border p-3 transition-colors",
+                "flex items-start bg-card gap-3 rounded-xl border p-4 transition-colors",
                 blocked
                   ? "cursor-not-allowed border-dashed opacity-70"
                   : "hover:border-ring cursor-pointer",
-                selected === drone.id ? "border-primary ring-3 ring-ring/40" : "",
+                selected === drone.id ? "border-primary bg-accent ring-1 ring-primary" : "",
               ].join(" ")}
             >
               <input

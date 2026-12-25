@@ -211,7 +211,7 @@ const components: MDXComponents = {
    * RTL is the failure that hides the start of every line.
    */
   table: (props: { children?: ReactNode }) => (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full relative overflow-x-auto">
       <table className="w-full text-start text-sm" {...props} />
     </div>
   ),

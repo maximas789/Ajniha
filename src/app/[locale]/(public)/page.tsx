@@ -64,18 +64,20 @@ export default async function LandingPage() {
       />
       <SiteHeader signedIn={signedIn} />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 sm:px-6">
-        <Hero signedIn={signedIn} />
-        <Problem />
-        <RemoteIdExplainer locale={locale} />
+      <main className="flex-1">
+        <Hero session={session} locale={locale} />
 
-        {/* The anchor the hero's secondary action points at. */}
-        <div id="airspace" className="scroll-mt-8">
-          <MapPreview locale={locale} />
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-4 py-20 sm:px-6 lg:gap-32 lg:py-28">
+          <Problem />
+          <RemoteIdExplainer />
+          <Steps />
+
+          <div id="airspace" className="scroll-mt-24">
+            <MapPreview locale={locale} />
+          </div>
+
+          <ForGaca />
         </div>
-
-        <Steps />
-        <ForGaca />
       </main>
 
       <SiteFooter />

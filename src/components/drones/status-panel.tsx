@@ -223,7 +223,7 @@ export function DroneStatusPanel({
       return (
         <section
           role="alert"
-          className="border-destructive flex flex-col gap-3 rounded-lg border p-4"
+          className="border-destructive flex flex-col gap-3 bg-card rounded-xl border p-4"
         >
           <div className="flex flex-col gap-1">
             <h2 className="text-destructive text-sm font-medium">
@@ -277,7 +277,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-3 rounded-lg border p-4">
+    <section className="flex flex-col gap-3 bg-card rounded-xl border p-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-medium">{title}</h2>
         <p className="text-muted-foreground text-sm">{body}</p>

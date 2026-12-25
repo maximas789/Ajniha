@@ -31,7 +31,7 @@ export async function NotificationBell({
   return (
     <Link
       href="/notifications"
-      className="hover:bg-accent relative inline-flex size-9 items-center justify-center rounded-md border text-sm"
+      className="hover:bg-muted relative inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-sm"
       aria-label={
         unread > 0
           ? t("unreadCount", { count: formatNumber(unread, locale) })
@@ -43,7 +43,7 @@ export async function NotificationBell({
         <span
           // `-end-1`/`-top-1`: logical, so the badge sits on the correct
           // corner once the page flips to RTL.
-          className="bg-primary text-primary-foreground absolute -end-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-4"
+          className="bg-primary text-primary-foreground absolute end-0.5 top-0.5 inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-4"
           // The visible number is decorative — the accessible name above
           // already says how many, in a full sentence.
           aria-hidden

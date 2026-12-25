@@ -44,7 +44,7 @@ export async function ChartCard({
   const t = await getTranslations("analytics");
 
   return (
-    <section className="bg-card flex flex-col gap-3 rounded-lg border p-4">
+    <section className="min-w-0 bg-card flex flex-col gap-3 rounded-lg border p-4">
       <div className="flex flex-col gap-1">
         <h2
           className={
@@ -73,7 +73,7 @@ export async function ChartCard({
             for whether that held (thread 62) — `body.scrollWidth ===
             clientWidth` is.
           */}
-          <div className="overflow-x-auto">{children}</div>
+          <div className="relative overflow-x-auto">{children}</div>
         </>
       )}
 
@@ -89,7 +89,7 @@ export async function ChartCard({
         <summary className="text-muted-foreground hover:text-foreground inline-flex min-h-8 w-fit cursor-pointer items-center text-sm">
           {t("tableToggle")}
         </summary>
-        <div className="mt-3 overflow-x-auto">{table}</div>
+        <div className="mt-3 relative overflow-x-auto">{table}</div>
       </details>
     </section>
   );

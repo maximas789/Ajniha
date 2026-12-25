@@ -84,8 +84,8 @@ export default async function ZonesPage() {
   const pilot = session ? await pilotContextFor(session) : null;
 
   return (
-    <PublicPage signedIn={signedIn}>
-      <header className="flex flex-col gap-4">
+    <PublicPage signedIn={signedIn} wide>
+      <header className="flex max-w-3xl flex-col gap-4">
         <h1 className="text-3xl font-semibold text-balance sm:text-4xl">
           {t("pageTitle")}
         </h1>
@@ -122,9 +122,9 @@ export default async function ZonesPage() {
         <p className="text-muted-foreground">{t("noZones")}</p>
       )}
 
-      <section className="bg-card flex flex-col gap-3 rounded-lg border p-5">
-        <h2 className="text-lg font-medium">{t("bookingTitle")}</h2>
-        <p className="text-muted-foreground text-sm">{t("bookingBody")}</p>
+      <section className="bg-card flex flex-col gap-4 rounded-2xl border p-6 sm:p-8">
+        <h2 className="text-xl font-semibold">{t("bookingTitle")}</h2>
+        <p className="text-muted-foreground max-w-3xl">{t("bookingBody")}</p>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={signedIn ? "/drones/new" : "/sign-up"}>
             {t("bookingCta")}

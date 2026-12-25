@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Select } from "@/components/ui/select";
 import { formatMonthName, formatNumber, formatYear } from "@/lib/format";
+import { compose, daysInMonth, parse, type Parts } from "@/lib/form/date-parts";
 import type { Locale } from "@/lib/locale";
 
 /**
@@ -34,32 +35,6 @@ import type { Locale } from "@/lib/locale";
  * list is the real length of the selected month — but every caller's validator
  * still checks, because the action is reachable without this ever rendering.
  */
-
-function daysInMonth(year: number, month: number): number {
-  // Day 0 of the next month is the last day of this one, and it knows about
-  // leap years without anybody writing the rule down.
-  return new Date(Date.UTC(year, month, 0)).getUTCDate();
-}
-
-type Parts = { year: string; month: string; day: string };
-
-function parse(value: string): Parts {
-  const [year = "", month = "", day = ""] = value.split("-");
-  return { year, month, day };
-}
-
-/**
- * `YYYY-MM-DD`, with the day clamped to the month's real length — somebody who
- * picks 31 January and then switches the month to February meant the end of
- * February, not an error.
- */
-function compose(parts: Parts): string {
-  const clamped = Math.min(
-    Number(parts.day),
-    daysInMonth(Number(parts.year), Number(parts.month)),
-  );
-  return `${parts.year}-${parts.month.padStart(2, "0")}-${String(clamped).padStart(2, "0")}`;
-}
 
 export type DateSelectLabels = {
   day: string;

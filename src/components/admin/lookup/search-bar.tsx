@@ -125,7 +125,7 @@ export function LookupSearchBar({ locale }: { locale: Locale }) {
       <form
         role="search"
         aria-label={t("searchLabel")}
-        className="border-border flex flex-col gap-3 rounded-lg border p-4"
+        className="border-border flex flex-col gap-3 bg-card rounded-xl border p-4"
         onSubmit={(event) => {
           // No `action`, no navigation: the term must not reach a URL.
           event.preventDefault();

@@ -85,15 +85,15 @@ export async function ActionRequired({ items }: { items: readonly ActionItem[] }
   if (items.length === 0) return null;
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-s-4 p-5">
-      <h2 className="text-lg font-medium">{t("actionRequired")}</h2>
+    <section className="border-warning/30 bg-warning-surface flex flex-col gap-3 rounded-2xl border p-5">
+      <h2 className="text-warning font-semibold">{t("actionRequired")}</h2>
       <ul className="flex flex-col gap-3">
         {items.map((item) => (
           <li
             key={item.key}
             className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
           >
-            <span className="text-sm">
+            <span>
               {t(`actions.${item.key}` as never, item.values as never)}
             </span>
             <ButtonLink variant="outline" size="sm" href={item.href}>

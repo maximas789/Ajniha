@@ -110,7 +110,7 @@ export function IdentityDecision({
 
   if (mode === "rejecting") {
     return (
-      <div className="border-destructive flex flex-col gap-4 rounded-lg border p-4">
+      <div className="border-destructive flex flex-col gap-4 bg-card rounded-xl border p-4">
         <div>
           <h2 className="font-medium">{t("rejectIdentity")}</h2>
           <p className="text-muted-foreground text-sm">
@@ -189,7 +189,7 @@ export function IdentityDecision({
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-lg border p-4">
+    <div className="flex flex-col gap-4 bg-card rounded-xl border p-4">
       <div>
         <h2 className="font-medium">{t("identityDecisionTitle")}</h2>
         <p className="text-muted-foreground text-sm">

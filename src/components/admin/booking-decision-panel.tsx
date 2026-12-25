@@ -172,7 +172,7 @@ export function BookingDecisionPanel({
   if (mode === "rejecting" || mode === "cancelling") {
     const cancelling = mode === "cancelling";
     return (
-      <div className="border-destructive flex flex-col gap-4 rounded-lg border p-4">
+      <div className="border-destructive flex flex-col gap-4 bg-card rounded-xl border p-4">
         <div>
           <h2 className="font-medium">
             {cancelling ? t("cancelByAuthority") : t("rejectBooking")}
@@ -265,7 +265,7 @@ export function BookingDecisionPanel({
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-lg border p-4">
+    <div className="flex flex-col gap-4 bg-card rounded-xl border p-4">
       <div>
         <h2 className="font-medium">{t("bookingDecisionTitle")}</h2>
         <p className="text-muted-foreground text-sm">

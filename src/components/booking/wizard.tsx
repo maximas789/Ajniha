@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Stepper } from "@/components/form/stepper";
 import { DecisionReasons } from "@/components/airspace/decision-reasons";
 import { riyadhYmd } from "@/lib/airspace/time";
 import {
@@ -19,7 +20,7 @@ import {
   listSlotsAction,
   type SlotListing,
 } from "@/lib/actions/booking";
-import { formatAltitude, formatDate, formatSeconds } from "@/lib/format";
+import { formatAltitude, formatDate, formatNumber, formatSeconds } from "@/lib/format";
 import type { Locale } from "@/lib/locale";
 import { dayOptions } from "@/lib/maps/probe";
 import {
@@ -33,6 +34,7 @@ import { DroneSelect, type BookableDrone } from "./drone-select";
 import { SafetyAck } from "./safety-ack";
 import { SlotTime } from "./slot-time";
 import { SlotPicker } from "./slot-picker";
+import { ZoneSelect } from "./zone-select";
 
 /**
  * `/bookings/new` — turning "I can fly here" into a seat.
@@ -86,7 +88,7 @@ const STEP_FOR_CODE: Record<string, Step> = {
   slot_in_past: 2,
   slot_full: 2,
   booking_lead_time: 2,
-  booking_too_far_ahead: 1,
+  booking_too_far_ahead: 2,
   duplicate_booking: 2,
   max_slots_per_day: 2,
   night_operation_not_permitted: 2,
@@ -113,7 +115,15 @@ export type BookableZone = {
   nameAr: string;
   nameEn: string;
   ceilingAglM: number | null;
+  districtAr: string | null;
+  districtEn: string | null;
   maxAdvanceDays: number;
+  /**
+   * The first civil day with a slot this zone could still give out. The picker
+   * opens here rather than on "today", which every evening is a day whose slots
+   * have all gone.
+   */
+  firstOpenYmd: string | null;
   nightAllowed: boolean;
   autoApprove: boolean;
   hours: readonly ZoneWindow[];
@@ -147,7 +157,11 @@ export function BookingWizard({
     () => prefill.zoneId ?? zones[0]?.id ?? "",
   );
   const [ymd, setYmd] = useState<string>(() =>
-    riyadhYmd(prefill.slotStart ? new Date(prefill.slotStart) : new Date()),
+    prefill.slotStart
+      ? riyadhYmd(new Date(prefill.slotStart))
+      : openingDay(
+          zones.find((candidate) => candidate.id === prefill.zoneId) ?? zones[0],
+        ),
   );
   const [slotStart, setSlotStart] = useState<string | null>(prefill.slotStart);
   const [droneId, setDroneId] = useState<string | null>(() =>
@@ -316,10 +330,22 @@ export function BookingWizard({
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      <p className="text-muted-foreground text-sm" aria-live="polite">
-        {t("stepOf", { step, total: TOTAL_STEPS })}
-      </p>
+    <div className="bg-card flex flex-col gap-8 rounded-2xl border p-5 sm:p-8">
+      <Stepper
+        label={t("stepOf", {
+          step: formatNumber(step, locale),
+          total: formatNumber(TOTAL_STEPS, locale),
+        })}
+        steps={[
+          t("stepZone"),
+          t("stepSlot"),
+          t("stepDrone"),
+          t("stepDetails"),
+          t("stepSafety"),
+          t("stepReview"),
+        ]}
+        current={step}
+      />
 
       {formMessage ? (
         <p role="alert" className="text-destructive text-sm">
@@ -329,53 +355,43 @@ export function BookingWizard({
 
       {step === 1 ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-medium">{t("stepZone")}</h2>
-
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="booking-zone">{t("zone")}</Label>
-            <Select
-              id="booking-zone"
-              value={zoneId}
-              onChange={(event) => {
-                setZoneId(event.target.value);
-                // A slot belongs to a zone's grid; keeping it across a zone
-                // change would carry an instant that is not on the new one.
-                setSlotStart(null);
-                clearRefusal();
-              }}
-            >
-              {zones.map((candidate) => (
-                <option key={candidate.id} value={candidate.id}>
-                  {locale === "ar" ? candidate.nameAr : candidate.nameEn}
-                </option>
-              ))}
-            </Select>
-          </div>
-
-          {zone ? (
-            <div className="flex flex-col gap-2">
-              <Label>{t("day")}</Label>
-              <p className="text-muted-foreground text-sm">
-                {formatDate(new Date(`${ymd}T12:00:00.000Z`), locale)}
-              </p>
-              <DateStrip
-                days={days}
-                selected={ymd}
-                onSelect={(next) => {
-                  setYmd(next);
-                  setSlotStart(null);
-                  clearRefusal();
-                }}
-                locale={locale}
-              />
-            </div>
-          ) : null}
+          <h2 className="text-xl font-semibold">{t("stepZone")}</h2>
+          <ZoneSelect
+            zones={zones}
+            selected={zoneId}
+            onSelect={(next) => {
+              if (next === zoneId) return;
+              setZoneId(next);
+              setYmd(openingDay(zones.find((candidate) => candidate.id === next)));
+              // A slot belongs to a zone's grid; keeping it across a zone
+              // change would carry an instant that is not on the new one.
+              setSlotStart(null);
+              clearRefusal();
+            }}
+            locale={locale}
+          />
         </section>
       ) : null}
 
       {step === 2 ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-medium">{t("stepSlot")}</h2>
+          <h2 className="text-xl font-semibold">{t("stepSlot")}</h2>
+
+          {/* The day sits beside its slots. On separate screens, a day with
+              nothing left was a dead end with no visible way to change it. */}
+          <DateStrip
+            days={days}
+            selected={ymd}
+            onSelect={(next) => {
+              setYmd(next);
+              setSlotStart(null);
+              clearRefusal();
+            }}
+            locale={locale}
+          />
+          <p className="font-medium">
+            {formatDate(new Date(`${ymd}T12:00:00.000Z`), locale)}
+          </p>
           <SlotPicker
             slots={listing?.slots ?? []}
             capacity={listing?.zone.capacity ?? 0}
@@ -387,6 +403,14 @@ export function BookingWizard({
             locale={locale}
             loading={loadingSlots}
           />
+
+          {listing &&
+          listing.slots.length > 0 &&
+          !listing.slots.some((slot) => slot.state === "available") ? (
+            <p role="status" className="bg-muted rounded-xl p-4 text-sm">
+              {t("dayFinished")}
+            </p>
+          ) : null}
 
           {alternatives.length > 0 ? (
             <div className="flex flex-col gap-2 rounded-lg border p-3">
@@ -432,7 +456,7 @@ export function BookingWizard({
 
       {step === 3 ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-medium">{t("stepDrone")}</h2>
+          <h2 className="text-xl font-semibold">{t("stepDrone")}</h2>
           <DroneSelect
             drones={drones}
             selected={droneId}
@@ -447,7 +471,7 @@ export function BookingWizard({
 
       {step === 4 ? (
         <section className="flex flex-col gap-5">
-          <h2 className="text-lg font-medium">{t("stepDetails")}</h2>
+          <h2 className="text-xl font-semibold">{t("stepDetails")}</h2>
 
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="booking-purpose">{t("purpose")}</Label>
@@ -528,7 +552,7 @@ export function BookingWizard({
 
       {step === 5 && zone ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-medium">{t("stepSafety")}</h2>
+          <h2 className="text-xl font-semibold">{t("stepSafety")}</h2>
           <SafetyAck
             ceilingAglM={zone.ceilingAglM}
             hours={zone.hours}
@@ -543,7 +567,7 @@ export function BookingWizard({
 
       {step === 6 && zone ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-medium">{t("stepReview")}</h2>
+          <h2 className="text-xl font-semibold">{t("stepReview")}</h2>
 
           <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
             <Row label={t("zone")}>
@@ -560,7 +584,7 @@ export function BookingWizard({
               {drones.find((drone) => drone.id === droneId)?.nickname ?? "—"}
             </Row>
             <Row label={t("plannedAltitude")}>
-              <span dir="ltr">
+              <span>
                 {altitude === ""
                   ? "—"
                   : formatAltitude(Number(altitude), locale)}
@@ -580,7 +604,7 @@ export function BookingWizard({
            * surprised by the product; the zone's `autoApprove` is known here, so
            * there is no reason for that.
            */}
-          <p className="bg-card rounded-lg border p-3 text-sm">
+          <p className="bg-muted rounded-xl p-4 text-sm">
             {zone.autoApprove ? t("willApproveInstantly") : t("willEnterReview")}
           </p>
         </section>
@@ -596,7 +620,7 @@ export function BookingWizard({
         <DecisionReasons reasons={airspaceReasons} locale={locale} />
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 border-t pt-6">
         {step > 1 ? (
           <Button
             type="button"
@@ -665,4 +689,9 @@ const CONTINUE_GUARD: Record<Step, (state: GuardState) => boolean> = {
 function defaultDroneId(drones: readonly BookableDrone[]): string | null {
   const bookable = drones.filter((drone) => drone.blockedReason === null);
   return bookable.length === 1 ? bookable[0].id : null;
+}
+
+/** The day to open a zone on. Falls back to today when nothing is free. */
+function openingDay(zone: BookableZone | undefined): string {
+  return zone?.firstOpenYmd ?? riyadhYmd(new Date());
 }

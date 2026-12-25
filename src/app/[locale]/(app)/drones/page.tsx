@@ -38,9 +38,9 @@ export default async function DronesPage() {
    */
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-3xl font-semibold">{t("title")}</h1>
         <ButtonLink href="/drones/new">{t("addDrone")}</ButtonLink>
       </header>
 
@@ -51,13 +51,13 @@ export default async function DronesPage() {
          * product can say what it is for — the pilot most likely to be here is
          * the one who could not register anywhere else.
          */
-        <section className="flex flex-col items-start gap-3 rounded-lg border border-dashed p-6">
+        <section className="flex flex-col items-start gap-3 bg-card rounded-2xl border border-dashed p-6 sm:p-8">
           <h2 className="text-lg font-medium">{t("emptyTitle")}</h2>
           <p className="text-muted-foreground text-sm">{t("emptyBody")}</p>
           <ButtonLink href="/drones/new">{t("addDrone")}</ButtonLink>
         </section>
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul className="grid gap-4 md:grid-cols-2">
           {drones.map((row) => {
             const extra = extras[row.id];
             return (

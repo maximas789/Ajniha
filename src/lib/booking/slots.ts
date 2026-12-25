@@ -1,5 +1,6 @@
 import {
   addRiyadhDays,
+  isNightWindow,
   riyadhInstant,
   riyadhWeekdayOf,
   riyadhYmd,
@@ -11,6 +12,8 @@ import type {
   ZoneClosureWindow,
   ZoneWindow,
 } from "@/lib/airspace/types";
+import type { BoundingBox } from "@/lib/geo";
+import { bboxCentre } from "@/lib/geo/bbox";
 
 /**
  * Slots are **derived, never stored**.
@@ -33,6 +36,13 @@ export type SlotZone = {
   capacity: number;
   slotDurationMinutes: number;
   minLeadMinutes: number;
+  /**
+   * Both optional so a caller that only needs the *grid* can leave them out.
+   * With both present, a slot outside daylight in a no-night zone grades as
+   * `night`. A `ZoneRule` always carries them, so every real caller gets this.
+   */
+  nightAllowed?: boolean;
+  bbox?: BoundingBox;
 };
 
 export type DerivedSlot = {
@@ -101,8 +111,13 @@ export type SlotStateInput = {
 
 /**
  * Precedence, from the top: **past** beats everything (nothing can be done
- * about it), then **closed** (the authority has spoken), then **blocked** (a
- * fact about this pilot), then **full** (a fact about the zone).
+ * about it), then **closed** (the authority has spoken), then **night** (the
+ * sun has), then **blocked** (a fact about this pilot), then **full** (a fact
+ * about the zone).
+ *
+ * `night` exists because zone hours are fixed all year and daylight is not: in
+ * December the seeded 06:00 slot starts before sunrise. The engine refuses it,
+ * so the picker must not offer it.
  *
  * `blocked` sits above `full` on purpose: telling a pilot a slot is full when
  * the reason they cannot take it is their own existing booking sends them to
@@ -135,6 +150,8 @@ export function slotStates({
       state = "past";
     } else if (isClosed(slot, closures)) {
       state = "closed";
+    } else if (isNightSlot(zone, slot)) {
+      state = "night";
     } else if (busy.has(slot.slotStart) || atDailyLimit) {
       state = "blocked";
     } else if (remaining <= 0) {
@@ -151,6 +168,21 @@ export function slotStates({
       remaining,
     };
   });
+}
+
+/** Whether any part of a slot is outside daylight in a zone that needs it. */
+export function isNightSlot(
+  zone: Pick<SlotZone, "nightAllowed" | "bbox">,
+  slot: DerivedSlot,
+): boolean {
+  if (zone.nightAllowed !== false || !zone.bbox) return false;
+  const [lng, lat] = bboxCentre(zone.bbox);
+  return isNightWindow(
+    new Date(slot.slotStart),
+    new Date(slot.slotEnd),
+    lat,
+    lng,
+  );
 }
 
 /**

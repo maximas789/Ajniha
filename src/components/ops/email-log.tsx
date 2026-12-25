@@ -36,7 +36,7 @@ export async function EmailLogPanel({
 
   if (rows.length === 0) {
     return (
-      <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+      <p className="text-muted-foreground bg-card rounded-xl border p-4 text-sm">
         {t("email.none")}
       </p>
     );

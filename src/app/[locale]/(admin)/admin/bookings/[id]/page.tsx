@@ -102,7 +102,7 @@ export default async function AdminBookingReviewPage({
   const own = isOwnSubmission(session.user.id, booking.pilotUserId);
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <div>
         <Link
           href="/admin/bookings"
@@ -114,7 +114,7 @@ export default async function AdminBookingReviewPage({
 
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">
+          <h1 className="text-3xl font-semibold">
             {zone
               ? locale === "ar"
                 ? zone.nameAr
@@ -158,7 +158,7 @@ export default async function AdminBookingReviewPage({
           locale={locale}
         />
       ) : (
-        <div className="rounded-lg border p-4">
+        <div className="bg-card rounded-xl border p-4">
           <p className="text-sm">{t("bookingAlreadyDecided")}</p>
           {/*
             Verbatim, both of them. A rejection and an authority cancellation
@@ -190,7 +190,7 @@ export default async function AdminBookingReviewPage({
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-medium">{t("aircraftHeading")}</h2>
-          <div className="flex flex-col gap-3 rounded-lg border p-4">
+          <div className="flex flex-col gap-3 bg-card rounded-xl border p-4">
             {/*
               The Remote ID first and largest: the flight binds to the identity
               an inspector scans, not to the airframe.
@@ -269,7 +269,7 @@ export default async function AdminBookingReviewPage({
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">{t("pilotHeading")}</h2>
-        <div className="flex flex-col gap-4 rounded-lg border p-4">
+        <div className="flex flex-col gap-4 bg-card rounded-xl border p-4">
           <dl className="grid gap-3 sm:grid-cols-2">
             <Row label={t("pilotName")} value={profile?.fullNameAr ?? null} />
             <Row

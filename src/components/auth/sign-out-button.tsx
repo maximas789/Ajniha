@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,10 @@ export function SignOutButton() {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
+      size="icon"
+      aria-label={t("signOut")}
+      title={t("signOut")}
       disabled={pending}
       onClick={async () => {
         setPending(true);
@@ -24,7 +28,8 @@ export function SignOutButton() {
         router.push("/");
       }}
     >
-      {t("signOut")}
+      {/* A door with an arrow leaving it, so it turns with the page. */}
+      <LogOut aria-hidden className="rtl-flip" />
     </Button>
   );
 }

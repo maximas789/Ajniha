@@ -87,16 +87,16 @@ export function MapControls({
   const { slotMinutes, otherMinutes } = timeChoicesFor(zone, time.ymd);
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
-      <div className="flex flex-col gap-2 sm:col-span-2">
+    <div className="bg-card grid gap-5 rounded-2xl border p-5 sm:grid-cols-2 lg:grid-cols-1">
+      <div className="flex flex-col gap-2 sm:col-span-2 lg:col-span-1">
         <div className="flex items-baseline justify-between gap-3">
           <Label htmlFor={altitudeId}>{t("altitude")}</Label>
           {/**
-           * The value is `dir="ltr"` because it is a measurement: `120 m` must
-           * not be read right-to-left into `m 120`.
+           * `<bdi>`, never `dir="ltr"`: the Arabic unit is a word, so forcing
+           * left-to-right put the number on the wrong side of it.
            */}
-          <output htmlFor={altitudeId} dir="ltr" className="text-sm tabular-nums">
-            {formatAltitude(altitudeAglM, locale)}
+          <output htmlFor={altitudeId} className="text-sm font-semibold tabular-nums">
+            <bdi>{formatAltitude(altitudeAglM, locale)}</bdi>
           </output>
         </div>
         <Slider

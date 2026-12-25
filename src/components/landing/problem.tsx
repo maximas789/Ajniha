@@ -13,23 +13,23 @@ export async function Problem() {
   const t = await getTranslations("landing");
 
   return (
-    <section className="flex flex-col gap-6 py-10">
-      <h2 className="text-2xl font-semibold">{t("gapTitle")}</h2>
+    <section className="flex flex-col gap-8">
+      <h2 className="max-w-3xl text-3xl font-semibold text-balance">{t("gapTitle")}</h2>
 
-      <ol className="grid gap-4 md:grid-cols-3">
+      <ol className="grid gap-x-10 gap-y-8 md:grid-cols-3">
         {BEATS.map((beat, index) => (
-          <li key={beat} className="bg-card flex flex-col gap-2 rounded-lg border p-5">
+          <li key={beat} className="border-primary flex flex-col gap-2 border-t-2 pt-5">
             {/**
              * The step number is decorative — the list is already ordered, and
              * a screen reader announcing "1" twice is noise. It is also plain
              * Latin text rather than a formatted number, because it is a
              * marker, not a quantity.
              */}
-            <span aria-hidden className="text-primary font-mono text-sm">
+            <span aria-hidden className="text-primary font-mono text-sm font-semibold">
               {`0${index + 1}`}
             </span>
-            <h3 className="font-medium">{t(`beats.${beat}.title`)}</h3>
-            <p className="text-muted-foreground text-sm">{t(`beats.${beat}.body`)}</p>
+            <h3 className="text-lg font-semibold">{t(`beats.${beat}.title`)}</h3>
+            <p className="text-muted-foreground text-pretty">{t(`beats.${beat}.body`)}</p>
           </li>
         ))}
       </ol>

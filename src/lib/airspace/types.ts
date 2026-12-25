@@ -259,7 +259,14 @@ export type MatchedZone = {
   ceilingAglM: number | null;
 };
 
-export type SlotState = "available" | "full" | "closed" | "past" | "blocked";
+export type SlotState =
+  | "available"
+  | "full"
+  | "closed"
+  | "past"
+  | "blocked"
+  /** Partly outside daylight, in a zone that does not permit night flying. */
+  | "night";
 
 export type Slot = {
   slotStart: string;

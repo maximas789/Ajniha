@@ -1,11 +1,17 @@
+import { Clock } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { locale as localeParam } from "next/root-params";
 import type { BookableDrone } from "@/components/booking/drone-select";
 import { NewBooking } from "@/components/booking/new-booking";
 import type { BookableZone } from "@/components/booking/wizard";
+import { ButtonLink } from "@/components/ui/button-link";
 import { zonesForViewport } from "@/lib/airspace/query";
+import { riyadhYmd } from "@/lib/airspace/time";
+import type { ZoneRule } from "@/lib/airspace/types";
 import { requirePilotProfile } from "@/lib/auth-guards";
+import { findAlternativeSlots, slotDayKey } from "@/lib/booking/slots";
 import { getRemoteIdForDrone, listMyDrones } from "@/lib/data/drone";
+import { listActiveZones } from "@/lib/data/zone";
 import { SAUDI_BOUNDS } from "@/lib/geo/bbox";
 import { toLocale } from "@/lib/locale";
 import type { Metadata } from "next";
@@ -38,7 +44,7 @@ export default async function NewBookingPage({
   searchParams,
 }: PageProps<"/[locale]/bookings/new">) {
   const locale = toLocale(await localeParam());
-  const { session } = await requirePilotProfile(locale, "/bookings/new");
+  const { session, profile } = await requirePilotProfile(locale, "/bookings/new");
   const t = await getTranslations("booking");
 
   const params = await searchParams;
@@ -49,12 +55,19 @@ export default async function NewBookingPage({
     to: new Date(now.getTime() + CLOSURE_HORIZON_DAYS * 24 * 60 * 60_000),
   });
 
+  const districts = new Map(
+    (await listActiveZones(session)).map((zone) => [zone.id, zone]),
+  );
+
   const zones: BookableZone[] = rules
     .filter((zone) => zone.kind === "permitted" && zone.status === "active")
     .map((zone) => ({
       id: zone.id,
       nameAr: zone.nameAr,
       nameEn: zone.nameEn,
+      districtAr: districts.get(zone.id)?.districtAr ?? null,
+      districtEn: districts.get(zone.id)?.districtEn ?? null,
+      firstOpenYmd: firstOpenDay(zone, now),
       ceilingAglM: zone.ceilingAglM,
       maxAdvanceDays: zone.maxAdvanceDays,
       nightAllowed: zone.nightAllowed,
@@ -65,13 +78,33 @@ export default async function NewBookingPage({
   const drones = await bookableDrones(session);
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{t("newTitle")}</h1>
+        <h1 className="text-3xl font-semibold">{t("newTitle")}</h1>
         <p className="text-muted-foreground text-sm">{t("newIntro")}</p>
       </header>
 
-      {zones.length === 0 ? (
+      {!profile.verifiedAt ? (
+        /**
+         * **Said before the first step, not after the last one.** The engine
+         * refuses every booking from an unverified pilot, and this page already
+         * knows. Letting somebody fill in six steps to be told so is the
+         * refusal arriving at the worst possible moment.
+         */
+        <BookingBlocked
+          title={t("identityPendingTitle")}
+          body={t("identityPendingBody")}
+          href="/settings/profile"
+          action={t("identityPendingCta")}
+        />
+      ) : !drones.some((drone) => drone.blockedReason === null) ? (
+        <BookingBlocked
+          title={t("noDroneTitle")}
+          body={t("noDroneBody")}
+          href={drones.length === 0 ? "/drones/new" : "/drones"}
+          action={drones.length === 0 ? t("noDroneRegister") : t("noDroneView")}
+        />
+      ) : zones.length === 0 ? (
         <p className="text-muted-foreground">{t("noZones")}</p>
       ) : (
         <NewBooking
@@ -87,6 +120,47 @@ export default async function NewBookingPage({
         />
       )}
     </main>
+  );
+}
+
+/**
+ * The first day with a slot still to give, from the engine's own search, so the
+ * day this opens on is one the pilot can use. Seat counts are left out: a full
+ * day still shows its slots as full, and the strip is right there.
+ */
+function firstOpenDay(zone: ZoneRule, now: Date): string | null {
+  const [slot] = findAlternativeSlots({
+    zone,
+    hours: zone.hours,
+    closures: zone.closures,
+    now,
+    count: 1,
+    fromYmd: riyadhYmd(now),
+    maxDays: zone.maxAdvanceDays,
+  });
+  return slot ? slotDayKey(slot.slotStart) : null;
+}
+
+function BookingBlocked({
+  title,
+  body,
+  href,
+  action,
+}: {
+  title: string;
+  body: string;
+  href: string;
+  action: string;
+}) {
+  return (
+    <section className="bg-card flex flex-col items-start gap-4 rounded-2xl border p-6 sm:p-8">
+      <span className="bg-warning-surface text-warning flex size-12 items-center justify-center rounded-xl">
+        <Clock aria-hidden className="size-6" />
+      </span>
+      <h2 className="text-xl font-semibold">{title}</h2>
+      <p className="text-muted-foreground text-pretty">{body}</p>
+      <ButtonLink href={href}>{action}</ButtonLink>
+    </section>
   );
 }
 

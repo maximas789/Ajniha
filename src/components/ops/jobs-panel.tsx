@@ -50,7 +50,7 @@ export async function JobsPanel({
           {t("jobs.scheduledIntro")}
         </p>
 
-        <div className="w-full overflow-x-auto">
+        <div className="w-full relative overflow-x-auto">
           <table className="w-full text-start text-sm">
             <thead>
               <tr>
@@ -115,7 +115,7 @@ export async function JobsPanel({
         <p className="text-muted-foreground text-sm">{t("jobs.runsIntro")}</p>
 
         {runs.length === 0 ? (
-          <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+          <p className="text-muted-foreground bg-card rounded-xl border p-4 text-sm">
             {t("jobs.noRuns")}
           </p>
         ) : (

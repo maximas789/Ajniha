@@ -25,21 +25,19 @@ export async function MapPreview({ locale }: { locale: Locale }) {
   if (zones.length === 0) return null;
 
   return (
-    <section className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-2xl font-semibold">{t("mapTitle")}</h2>
-        <p className="text-muted-foreground max-w-2xl">{t("mapBody")}</p>
+    <section className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+      <div className="flex flex-col items-start gap-6">
+        <h2 className="text-3xl font-semibold text-balance">{t("mapTitle")}</h2>
+        <p className="text-muted-foreground text-lg text-pretty">
+          {t("mapBody")}
+        </p>
+
+        <Disclaimer locale={locale} />
+
+        <ButtonLink href="/zones">{t("mapCta")}</ButtonLink>
       </div>
 
-      <ZoneDrawing zones={zones} />
-
-      <Disclaimer locale={locale} />
-
-      <div>
-        <ButtonLink variant="outline" href="/zones">
-          {t("mapCta")}
-        </ButtonLink>
-      </div>
+      <ZoneDrawing zones={zones} locale={locale} />
     </section>
   );
 }

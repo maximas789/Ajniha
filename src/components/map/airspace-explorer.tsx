@@ -255,7 +255,7 @@ export function AirspaceExplorer({
   }, []);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="grid items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
       <MapMount
         zones={zones}
         locale={locale}
@@ -266,6 +266,7 @@ export function AirspaceExplorer({
         onViewportChange={onViewportChange}
       />
 
+      <div className="flex flex-col gap-6">
       <StatusPanel
         decision={decision}
         zone={matchedZone}
@@ -288,6 +289,7 @@ export function AirspaceExplorer({
         time={time}
         onTimeChange={setTime}
       />
+      </div>
     </div>
   );
 }

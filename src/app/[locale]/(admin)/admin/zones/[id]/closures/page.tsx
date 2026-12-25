@@ -100,7 +100,7 @@ export default async function ZoneClosuresPage({
   const closeable = zone.status === "active" || zone.status === "suspended";
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <div>
         <Link
           href={`/admin/zones/${zone.id}`}
@@ -112,7 +112,7 @@ export default async function ZoneClosuresPage({
 
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{t("closuresTitle")}</h1>
+          <h1 className="text-3xl font-semibold">{t("closuresTitle")}</h1>
           <p className="text-muted-foreground text-sm">
             {locale === "ar" ? zone.nameAr : zone.nameEn}
           </p>
@@ -134,7 +134,7 @@ export default async function ZoneClosuresPage({
       {closeable ? (
         <ClosureForm zoneId={zone.id} locale={locale} />
       ) : (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+        <p className="text-muted-foreground bg-card rounded-xl border p-4 text-sm">
           {t("closureZoneNotCloseable")}
         </p>
       )}

@@ -48,7 +48,7 @@ export function DisambiguationList({
         {candidates.map((candidate) => (
           <li
             key={candidate.remoteIdId}
-            className="border-border flex flex-col gap-3 rounded-lg border p-4"
+            className="border-border flex flex-col gap-3 bg-card rounded-xl border p-4"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span

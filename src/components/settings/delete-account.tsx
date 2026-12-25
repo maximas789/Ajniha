@@ -43,7 +43,7 @@ export function DeleteAccount({
   const matches = typed.trim().toLowerCase() === email.trim().toLowerCase();
 
   return (
-    <div className="border-destructive/50 flex flex-col gap-4 rounded-lg border p-4">
+    <div className="border-destructive/50 flex flex-col gap-4 bg-card rounded-xl border p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="confirm-email">
           {t("account.confirmLabel", { email })}

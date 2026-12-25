@@ -91,7 +91,7 @@ export default async function AdminDroneReviewPage({
   const own = isOwnSubmission(session.user.id, drone.ownerUserId);
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <div>
         <Link href="/admin" className="text-muted-foreground text-sm underline">
           {t("backToQueue")}
@@ -100,7 +100,7 @@ export default async function AdminDroneReviewPage({
 
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{drone.nickname}</h1>
+          <h1 className="text-3xl font-semibold">{drone.nickname}</h1>
           {drone.submittedAt ? (
             <p className="text-muted-foreground text-sm">
               {t("submittedAt", {
@@ -129,7 +129,7 @@ export default async function AdminDroneReviewPage({
       ) : drone.status === "pending" ? (
         <DecisionPanel droneId={drone.id} locale={locale} />
       ) : (
-        <div className="rounded-lg border p-4">
+        <div className="bg-card rounded-xl border p-4">
           <p className="text-sm">{t("alreadyDecided")}</p>
           {drone.rejectionReason ? (
             <p className="text-muted-foreground mt-2 text-sm whitespace-pre-wrap">
@@ -179,7 +179,7 @@ export default async function AdminDroneReviewPage({
             surface says the thing out loud. It is a deliberate design, not a
             gap, and the sentence has to make that unmistakable.
           */}
-          <div className="rounded-lg border p-4">
+          <div className="bg-card rounded-xl border p-4">
             <h3 className="text-sm font-medium">{tDrones("serialNumber")}</h3>
             {needsSerial && drone.serialNumber ? (
               <p dir="ltr" className="mt-1 font-mono text-sm">
@@ -207,7 +207,7 @@ export default async function AdminDroneReviewPage({
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">{t("pilotHeading")}</h2>
-        <div className="flex flex-col gap-4 rounded-lg border p-4">
+        <div className="flex flex-col gap-4 bg-card rounded-xl border p-4">
           <dl className="grid gap-3 sm:grid-cols-2">
             <Row label={t("pilotName")} value={profile?.fullNameAr ?? null} />
             <Row

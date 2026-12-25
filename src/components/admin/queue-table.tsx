@@ -46,7 +46,7 @@ export function QueueTable({
   const tDrones = useTranslations("drones");
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="bg-card relative overflow-x-auto rounded-xl border">
       <table className="w-full min-w-[46rem] border-collapse text-sm">
         <caption className="sr-only">{t("queueDronesCaption")}</caption>
         <thead className="bg-muted/50">

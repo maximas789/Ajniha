@@ -63,7 +63,7 @@ export function ImpactTable({
           {countLabel(formatNumber(rows.length, locale), rows.length)}
         </p>
       ) : null}
-      <div className="overflow-x-auto rounded-lg border">
+      <div className="bg-card relative overflow-x-auto rounded-xl border">
         <table className="w-full min-w-[30rem] border-collapse text-sm">
           <caption className="sr-only">{t("impactHeading")}</caption>
           <thead className="bg-muted/50">

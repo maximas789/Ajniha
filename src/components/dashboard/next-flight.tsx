@@ -70,17 +70,17 @@ export function NextFlight({
   }, [slotStart, slotEnd, checkInOpensAt, locale, t]);
 
   return (
-    <section className="bg-card flex flex-col gap-4 rounded-lg border p-5">
+    <section className="bg-ink text-ink-foreground flex flex-col gap-6 rounded-2xl p-6 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="text-lg font-medium">{t("nextFlight")}</h2>
-        <p className="text-muted-foreground text-sm" aria-live="polite">
+        <h2 className="text-ink-muted font-medium">{t("nextFlight")}</h2>
+        <p className="text-sand text-lg font-semibold" aria-live="polite">
           {checkInOpen ? t("checkInOpen") : countdown}
         </p>
       </div>
 
       <div className="flex flex-col gap-1">
-        <p className="text-xl font-medium">{zoneName}</p>
-        <p className="text-muted-foreground">
+        <p className="text-3xl font-semibold">{zoneName}</p>
+        <p className="text-ink-muted text-lg">
           <SlotTime
             start={new Date(slotStart)}
             end={new Date(slotEnd)}
@@ -91,14 +91,18 @@ export function NextFlight({
 
       {remoteIdCode ? (
         <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground text-xs">{t("remoteId")}</span>
+          <span className="text-ink-muted text-xs">{t("remoteId")}</span>
           <span dir="ltr" className="text-start font-mono text-lg">
             {remoteIdCode}
           </span>
         </div>
       ) : null}
 
-      <ButtonLink href={`/bookings/${bookingId}`}>
+      <ButtonLink
+        variant="sand"
+        className="self-start"
+        href={`/bookings/${bookingId}`}
+      >
         {checkInOpen ? t("goCheckIn") : t("viewFlight")}
       </ButtonLink>
     </section>
