@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatBytes, formatSeconds } from "@/lib/format";
 import type { Locale } from "@/lib/locale";
+import { prepareImage } from "@/lib/storage/prepare-image";
 import { KIND_RULES, type UploadKind } from "@/lib/storage/validate";
 
 /**
@@ -93,7 +94,12 @@ export function FileDropzone({
     if (list.length === 0) return;
 
     setBusy(true);
-    for (const [index, file] of list.entries()) {
+    for (const [index, original] of list.entries()) {
+      setProgress(Math.round((index / list.length) * 100));
+      const file = isDocument
+        ? original
+        : await prepareImage(original, rule.maxBytes);
+
       // The courtesy check. Same ceiling as the server's, read from the same
       // table, so the two can never drift apart into different numbers.
       if (file.size > rule.maxBytes) {
@@ -103,7 +109,6 @@ export function FileDropzone({
         continue;
       }
 
-      setProgress(Math.round((index / list.length) * 100));
       const result = await send(file);
       if (!result.ok) {
         setError(messageFor(result.reason));
@@ -129,6 +134,13 @@ export function FileDropzone({
 
     try {
       const response = await fetch("/api/upload", { method: "POST", body });
+      // The host answers an oversized body itself, and not in JSON.
+      if (
+        response.status === 413 &&
+        !response.headers.get("content-type")?.includes("json")
+      ) {
+        return { ok: false, reason: { code: "upload_too_large" } };
+      }
       const payload = await response.json();
       if (!response.ok || !payload.ok) {
         return {
@@ -179,7 +191,7 @@ export function FileDropzone({
         <p className="text-muted-foreground text-xs">
           {isDocument
             ? t("hintDocument", { max: formatBytes(rule.maxBytes, locale) })
-            : t("hint", { max: formatBytes(rule.maxBytes, locale) })}
+            : t("hint")}
         </p>
 
         <input

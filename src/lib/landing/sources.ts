@@ -36,7 +36,7 @@ export type Source = {
 const GACA_AR = "الهيئة العامة للطيران المدني";
 const GACA_EN = "General Authority of Civil Aviation (Saudi Arabia)";
 
-/** Every document below was fetched and read on this date. */
+/** When the documents below were fetched and read, unless an entry says otherwise. */
 const RETRIEVED = "2026-08-18";
 
 const GACAR_PDF_BASE =
@@ -50,6 +50,15 @@ export const REMOTE_ID_SOURCES: readonly Source[] = [
     publisherEn: GACA_EN,
     url: `${GACAR_PDF_BASE}/GACAR-Safety-Regulations/107-v4.pdf`,
     retrievedOn: RETRIEVED,
+  },
+  {
+    id: "gacar48",
+    title:
+      "GACAR Part 48 — Registration and Marking Requirements for Unmanned Aircraft, Version 4.0",
+    publisherAr: GACA_AR,
+    publisherEn: GACA_EN,
+    url: `${GACAR_PDF_BASE}/GACAR-Safety-Regulations/part-48-gacar.pdf`,
+    retrievedOn: "2026-12-25",
   },
   {
     id: "gacarVersions",
