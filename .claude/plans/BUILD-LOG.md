@@ -147,7 +147,6 @@ Things left unresolved that a later session must pick up. **Delete a row when it
 | 24 | **Anything Better Auth calls back into runs *inside* its transaction.** F06's email send did, and the `email_log` insert failed on a foreign key onto a `user` row that was written but not yet committed — over a different pooled connection, which could not see it. Fixed with Next's `after()`. **Every later callback into Better Auth has the same hazard**, and so does anything F14 does in a `databaseHooks` hook. | F09 session | F14, F17, F28 |
 | 25 | **A raw `sql` expression in a drizzle select returns a string, not a `Date`.** Drizzle has no column type to map through a raw `sql` expression and postgres.js hands back text; the first thing that formats it throws `Invalid time value`. In F08 it threw inside `sendEmail`'s `try` **before** the `email_log` insert, so the failure wrote **no row at all** and the job reported success. Select the column and narrow in code. The latent half — `sendEmail` rendering before it logs — is untouched and would swallow the next one the same way. | F08 | F29 (the log is the answer to "why didn't that email arrive?"), anything selecting a timestamp expression |
 | 26 | **`export *` from `src/lib/db/schema.ts` does not re-export `user` under plain Node ESM**, because `schema.ts` also imports the name locally. Next's bundler papers over it — the app is fine — but any `tsx` script must import from `@/lib/db/auth-schema`. | F08 | any future script or seed |
-| 27 | **No cron has ever fired on its own schedule.** Every F08 run so far was triggered by hand from the dev dashboard. Whether Inngest honours `TZ=Asia/Riyadh` as intended rests on the server accepting the expression, not on anyone having watched 03:00 Riyadh arrive. | F08 | F31 |
 | 28 | **`job.rerunOfRunId` and the `cancelling` status are never written.** The SDK supplies neither: F29 must write `cancelling` when it sends a cancel, and `rerunOfRunId` on the new run when it initiates a re-run. `cancelled` *is* written, by `run-cancelled.ts`. | F08 | F29 |
 | 30 | **The Vercel Blob driver has never run.** No token and no store on this machine, so `src/lib/storage/blob.ts` is unexecuted: the `put`/`head`/`del` calls were written from the installed `.d.ts`. The first deploy with a token is the first execution, and `addRandomSuffix: false` + `allowOverwrite: true` are the two options a wrong guess would show up in (a mismatched pathname makes `deleteFile` miss, which is an orphaned blob, which is a privacy leak). | F07 | Deployment, F29 |
 | 31 | **Blob objects are stored `access: 'public'`.** Nothing in the app emits a blob URL — `fileUrlFor` returns `/api/files/…` and that route checks ownership — but a URL that escaped by other means would resolve, for ever, including after the row is deleted. `access: 'private'` is the fix; it was not taken because there is no store to prove it against. **F27's privacy page must not claim otherwise**, and it only matters once a token is set. | F07 | F27, deployment |
@@ -388,7 +387,9 @@ Newest at the top.
 
 **Verified:** see `docs/VERIFICATION.md`, "Session 55".
 
-**Not verified:** a real phone's photograph; the live signed-in pages (the owner's browser disconnected before that crawl returned).
+**Checked the next day:** the live signed-in pages, and the crons, which do fire on Riyadh time (thread 27, closed).
+
+**Not verified:** a real phone's photograph.
 
 ---
 

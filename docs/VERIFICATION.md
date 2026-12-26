@@ -31,6 +31,16 @@ Production serve on port 3001, local storage driver.
 
 The 4.5 MB limit is from Vercel's documentation, not measured on the live site.
 
+**The live site, signed in as the owner's admin account, 2026-12-26 (after PR 4).** Read-only: pages were fetched and links followed, no button that changes data was pressed.
+
+| Check | Result |
+|---|---|
+| 90 pages in both languages, public, pilot, settings and admin | all 200, one `h1` each, no error text |
+| Not covered | the drone, booking and profile forms: this account has no pilot profile, so they redirect to `/profile/complete` |
+| System page | everything healthy except Resend, which has no verified domain |
+| Scheduled jobs | all six ran on their Riyadh times overnight; the 50 newest runs completed as far as they were read |
+| Three approved drones | photograph loads, `/rid/` page answers signed out in both languages |
+
 ## Session 54 — production readiness — 2026-12-25
 
 | Check | Result |
